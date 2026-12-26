@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>የ90 ቀን ዕቅድ አስተዳደር — የአዲስ አበባ ትራንስፖርት ቢሮ</title>
+<meta name="theme-color" content="#0284c7">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--app-primary:#0284c7;--app-gold:#f59e0b;--app-success:#10b981;--app-danger:#ef4444;--app-bg:#f8fafc;--app-text:#0f172a;--app-card-bg:#fff;--app-border:#e2e8f0;--app-radius:12px}
+*{box-sizing:border-box}
+body{font-family:'Noto Sans Ethiopic','Inter',sans-serif;background:var(--app-bg);color:var(--app-text);font-size:.86rem;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(245,158,11,.4)}50%{box-shadow:0 0 30px rgba(245,158,11,.85)}}
+@keyframes glowText{0%,100%{text-shadow:0 0 8px rgba(245,158,11,.5)}50%{text-shadow:0 0 16px rgba(245,158,11,1)}}
+@keyframes tickPulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.3}}
+@keyframes taskHighlight{0%,100%{background:transparent}20%,80%{background:rgba(245,158,11,.35);box-shadow:inset 0 0 0 2px #f59e0b}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.executive-topbar{background:linear-gradient(135deg,#090d16,#0f172a);border-bottom:2px solid #d97706;color:#fff}
+.sidebar{background:linear-gradient(180deg,#0f172a,#090d16);color:#fff;min-height:calc(100vh - 54px);padding:12px!important;animation:slideInLeft .5s ease-out}
+.stat-card{background:var(--app-card-bg);border-radius:var(--app-radius);border:1px solid var(--app-border);padding:12px 14px;position:relative;overflow:hidden;animation:fadeInUp .6s ease-out backwards;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.stat-card:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 20px 30px -8px rgba(0,0,0,.15)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;transition:width .3s}
+.stat-card:hover::before{width:6px}
+.stat-card.stat-primary::before{background:linear-gradient(180deg,#0284c7,#38bdf8)}
+.stat-card.stat-success::before{background:linear-gradient(180deg,#059669,#34d399)}
+.stat-card.stat-warning::before{background:linear-gradient(180deg,#d97706,#fbbf24)}
+.stat-card.stat-info::before{background:linear-gradient(180deg,#0284c7,#06b6d4)}
+.stat-card.stat-danger::before{background:linear-gradient(180deg,#dc2626,#f87171)}
+.table-container{max-height:calc(100vh - 340px);min-height:400px;overflow-y:auto;overflow-x:auto;border-radius:8px;border:1px solid var(--app-border)}
+table{border-collapse:separate;border-spacing:0;width:100%}
+table thead th{position:sticky;top:0;z-index:10;background:#0f172a!important;color:#f8fafc!important;font-size:.78rem;font-weight:600;padding:8px 8px}
+table td{font-size:.8rem;vertical-align:middle;padding:6px 8px;border-color:#e2e8f0}
+table tbody tr:hover td{background:rgba(2,132,199,.06)!important}
+table tbody tr.task-highlight td{animation:taskHighlight 2.5s ease-in-out}
+.task-cell{max-width:340px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.35}
+.task-cell:hover{-webkit-line-clamp:unset;max-height:none}
+.inline-actual{width:90px;display:inline-block;padding:3px 6px;font-size:.82rem;font-weight:700;text-align:center;border:1.5px solid #10b981;border-radius:6px;background:#f0fdf4;color:#0f172a}
+.inline-actual:focus{outline:none;border-color:#0284c7;box-shadow:0 0 0 3px rgba(2,132,199,.18);background:#fff}
+.inline-actual.saving{opacity:.6;border-style:dashed}
+.cursor-pointer{cursor:pointer}
+.dashboard-logo{max-height:44px}
+.mobile-bottom-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,.95);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12);z-index:1045;display:flex;justify-content:space-around;padding:6px 4px 8px}
+.mobile-bottom-bar-btn{background:transparent;border:none;color:#94a3b8;font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border-radius:8px}
+.mobile-bottom-bar-btn i{font-size:1.05rem}
+#ethiopianClockWidget{position:fixed;bottom:20px;left:20px;z-index:1040;background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);color:#fff;padding:10px 16px;border-radius:16px;border:2px solid rgba(245,158,11,.5);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 25px rgba(245,158,11,.3);display:none;animation:pulse-glow 3s ease-in-out infinite;backdrop-filter:blur(10px);min-width:220px;pointer-events:none}
+#ethiopianClockWidget.visible{display:block}
+#ethiopianClockWidget .clock-day-name{font-size:1.15rem;font-weight:700;color:#f59e0b;text-align:center;animation:glowText 2.5s ease-in-out infinite;margin-bottom:3px}
+#ethiopianClockWidget .clock-date{font-size:.75rem;color:#e2e8f0;text-align:center;font-weight:500;margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed rgba(245,158,11,.35)}
+#ethiopianClockWidget .clock-time-row{display:flex;align-items:center;justify-content:center;gap:5px;font-family:monospace}
+#ethiopianClockWidget .clock-time-segment{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);border-radius:6px;padding:2px 7px;font-size:.95rem;font-weight:700;color:#fff;min-width:34px;text-align:center}
+#ethiopianClockWidget .clock-time-colon{color:#f59e0b;font-size:1.1rem;font-weight:700;animation:blink 1s infinite}
+#ethiopianClockWidget .clock-period-badge{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:3px}
+@media (max-width:767.98px){#ethiopianClockWidget{position:relative!important;margin:6px 8px!important;padding:8px 12px!important;min-width:auto!important;animation:none!important;border-radius:10px!important;pointer-events:auto}}
+#systemLoadingOverlay{position:fixed;inset:0;background:linear-gradient(135deg,#090d16,#0f172a);color:#fff;display:flex;align-items:center;justify-content:center;z-index:99999}
+.loading-dots span{animation:blinkDots 1.4s infinite both;display:inline-block;font-size:1.8rem}
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blinkDots{0%{opacity:.2;transform:scale(.8)}20%{opacity:1;transform:scale(1.2)}100%{opacity:.2;transform:scale(.8)}}
+#loginViewSection{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 20%,#0c4a6e 0%,#0f172a 45%,#020617 100%);padding:20px;position:relative;overflow:hidden}
+#loginViewSection::before{content:'';position:absolute;width:500px;height:500px;top:-200px;right:-200px;background:radial-gradient(circle,rgba(245,158,11,.22),transparent 65%);border-radius:50%;animation:floatBubble 12s ease-in-out infinite}
+#loginViewSection::after{content:'';position:absolute;width:600px;height:600px;bottom:-280px;left:-260px;background:radial-gradient(circle,rgba(2,132,199,.22),transparent 65%);border-radius:50%;animation:floatBubble 15s ease-in-out infinite reverse}
+@keyframes floatBubble{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.1)}}
+@keyframes loginCardEnter{0%{opacity:0;transform:translateY(40px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(245,158,11,.55));transform:scale(1)}50%{filter:drop-shadow(0 0 22px rgba(245,158,11,.95));transform:scale(1.04)}}
+@keyframes titleShine{0%{background-position:-200% center}100%{background-position:200% center}}
+.login-card{background:linear-gradient(160deg,rgba(30,41,59,.98),rgba(15,23,42,.98));color:#fff;border-radius:22px;box-shadow:0 30px 70px -15px rgba(0,0,0,.85),0 0 60px rgba(245,158,11,.18),inset 0 1px 0 rgba(255,255,255,.08);border:1.5px solid rgba(245,158,11,.35);width:100%;max-width:460px;padding:34px 30px 30px;position:relative;z-index:2;animation:loginCardEnter .8s cubic-bezier(.16,1,.3,1) backwards;backdrop-filter:blur(12px)}
+.login-logo{max-height:88px;animation:logoGlow 3s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(245,158,11,.5))}
+.login-title{font-weight:800;font-size:1.3rem;background:linear-gradient(90deg,#fbbf24,#f59e0b,#fbbf24,#f59e0b);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:titleShine 3.5s linear infinite;letter-spacing:.02em}
+.login-subtitle{font-size:.8rem;color:#cbd5e1;letter-spacing:.05em;font-weight:500}
+.login-input-group{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;margin-bottom:16px;transition:all .3s}
+.login-input-group:focus-within{border-color:rgba(245,158,11,.75);background:rgba(245,158,11,.05);box-shadow:0 0 0 4px rgba(245,158,11,.15),0 0 22px rgba(245,158,11,.22);transform:translateY(-2px)}
+.login-input-group label{color:#f59e0b;font-size:.78rem;font-weight:700;letter-spacing:.04em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.login-input-group select,.login-input-group input{background:rgba(15,23,42,.7)!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important;font-size:.9rem;border-radius:8px;padding:9px 12px;width:100%;transition:all .25s}
+.login-input-group select:focus,.login-input-group input:focus{outline:none;border-color:rgba(245,158,11,.6)!important;background:rgba(15,23,42,.9)!important;box-shadow:0 0 0 3px rgba(245,158,11,.15)}
+.login-btn{background:linear-gradient(135deg,#f59e0b,#d97706);border:none;color:#0f172a;font-weight:800;font-size:1rem;padding:13px;border-radius:12px;letter-spacing:.05em;box-shadow:0 8px 22px rgba(245,158,11,.45),inset 0 -2px 0 rgba(0,0,0,.15);transition:all .25s;width:100%;text-transform:uppercase;position:relative;overflow:hidden}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,158,11,.7)}
+.login-btn:disabled{opacity:.6;cursor:not-allowed}
+.login-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#f59e0b;font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.05em;margin-top:6px}
+.login-error{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.5);color:#fca5a5;font-size:.78rem;font-weight:600;padding:8px 12px;border-radius:8px;margin-top:8px;display:none}
+.card{border-radius:var(--app-radius);border:1px solid var(--app-border);margin-bottom:.75rem!important;background:var(--app-card-bg);animation:fadeInUp .5s ease-out backwards}
+.card-header{padding:10px 14px!important;border-bottom:1px solid var(--app-border)}
+.card-body{padding:12px 14px!important}
+body[data-theme="dark"]{--app-bg:#0f172a;--app-text:#f8fafc;--app-card-bg:#1e293b;--app-border:#334155}
+body[data-theme="dark"] .sidebar{background:#020617}
+body[data-theme="dark"] table tbody td{color:#f8fafc;border-color:#334155}
+body[data-theme="night"]{--app-bg:#030712;--app-text:#e5e7eb;--app-card-bg:#111827;--app-border:#1f2937}
+body[data-theme="night"] .sidebar{background:#111827}
+body[data-theme="ocean"]{--app-bg:#f0f9ff;--app-text:#0c4a6e;--app-card-bg:#fff;--app-border:#bae6fd}
+body[data-theme="ocean"] .sidebar{background:#075985}
+body[data-theme="emerald"]{--app-bg:#f0fdf4;--app-text:#064e3b;--app-card-bg:#fff;--app-border:#bbf7d0}
+body[data-theme="emerald"] .sidebar{background:#065f46}
+#printReportHeader{display:none}
+.perf-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-weight:800;font-size:.78rem;color:#fff}
+.perf-red{background:linear-gradient(135deg,#dc2626,#b91c1c)}
+.perf-yellow{background:linear-gradient(135deg,#d97706,#b45309)}
+.perf-green{background:linear-gradient(135deg,#059669,#065f46)}
+.perf-na{background:linear-gradient(135deg,#94a3b8,#64748b)}
+#taskStatusPanel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media (max-width:767.98px){#taskStatusPanel{grid-template-columns:1fr}}
+.task-box{border-radius:12px;padding:10px 12px;color:#fff;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.task-box.unperf{background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid #ef4444}
+.task-box.done{background:linear-gradient(135deg,#064e3b,#022c22);border:2px solid #10b981}
+.task-box .box-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed rgba(255,255,255,.25)}
+.task-box .box-title{font-weight:800;font-size:.86rem}
+.task-box .box-title.unperf{color:#fbbf24}
+.task-box .box-title.done{color:#6ee7b7}
+.task-box .box-count{font-weight:800;padding:2px 10px;border-radius:12px;font-size:.78rem}
+.task-box.unperf .box-count{background:#ef4444;color:#fff}
+.task-box.done .box-count{background:#10b981;color:#fff}
+.task-btn-grid{display:flex;flex-wrap:wrap;gap:6px;max-height:165px;overflow-y:auto;padding:2px}
+.task-btn{border-radius:8px;padding:6px 10px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:flex-start;min-width:180px;max-width:270px;text-align:left;color:#fff;font-size:.72rem;border:1px solid}
+.task-box.unperf .task-btn{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5)}
+.task-box.unperf .task-btn:hover{background:rgba(239,68,68,.3);border-color:#f87171;transform:translateY(-2px)}
+.task-box.done .task-btn{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.5)}
+.task-box.done .task-btn:hover{background:rgba(16,185,129,.3);border-color:#34d399;transform:translateY(-2px)}
+.task-btn .u-id{font-weight:800;font-size:.68rem;margin-bottom:2px}
+.task-box.unperf .task-btn .u-id{color:#fca5a5}
+.task-box.done .task-btn .u-id{color:#6ee7b7}
+.task-btn .u-title{font-weight:600;color:#fff;line-height:1.3;font-size:.72rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.task-btn .u-inst{color:#94a3b8;font-size:.65rem;margin-top:3px}
+.task-btn .u-files{background:rgba(59,130,246,.3);color:#93c5fd;border-radius:6px;padding:1px 6px;font-size:.62rem;margin-top:2px;display:inline-block}
+#institutionPanel{background:#fff;border:1px solid var(--app-border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+body[data-theme="dark"] #institutionPanel,body[data-theme="night"] #institutionPanel{background:#1e293b;border-color:#334155}
+#institutionPanel .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--app-border)}
+#institutionPanel .panel-title{font-weight:800;font-size:.9rem;color:#0369a1}
+body[data-theme="dark"] #institutionPanel .panel-title,body[data-theme="night"] #institutionPanel .panel-title{color:#38bdf8}
+.inst-grid{display:flex;flex-wrap:wrap;gap:8px}
+.inst-badge{border-radius:10px;padding:10px 12px;min-width:170px;flex:1 1 170px;max-width:280px;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .2s}
+.inst-badge:hover{transform:translateY(-2px)}
+.inst-badge .inst-name{font-size:.72rem;opacity:.95;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.inst-badge .inst-pct{font-size:1.6rem;font-weight:800;line-height:1;margin-bottom:6px;text-align:center}
+.inst-badge .inst-counts{font-size:.72rem;font-weight:700;display:flex;justify-content:space-around;gap:8px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.35)}
+.inst-badge .inst-counts .done-n{color:#a7f3d0}
+.inst-badge .inst-counts .unperf-n{color:#fecaca}
+.inst-badge.inst-red{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.inst-badge.inst-yellow{background:linear-gradient(135deg,#d97706,#b45309)}
+.inst-badge.inst-green{background:linear-gradient(135deg,#059669,#065f46)}
+.inst-badge.inst-na{background:linear-gradient(135deg,#64748b,#475569)}
+.half-grid{width:100%;border-collapse:collapse}
+.half-grid th{background:#0f172a;color:#fff;font-size:.72rem;padding:5px 4px;text-align:center}
+.half-grid th.month-head{background:#1e40af}
+.half-grid td{border:1px solid #e2e8f0;padding:3px 4px;text-align:center;font-size:.78rem}
+.half-grid input{width:100%;min-width:70px;text-align:center;font-size:.78rem;padding:3px 4px;border:1px solid #cbd5e1;border-radius:5px}
+.half-grid .tgt-cell{background:#eff6ff;font-weight:700;color:#1e40af}
+.half-grid .act-cell{background:#f0fdf4}
+.half-grid .pct-cell{background:#fef3c7;font-weight:700}
+.file-card{border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;background:#f8fafc;overflow:hidden}
+body[data-theme="dark"] .file-card,body[data-theme="night"] .file-card{background:#0f172a;border-color:#334155}
+.file-card-header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;gap:8px;flex-wrap:wrap}
+.file-card .f-name{font-weight:700;font-size:.85rem;color:#0f172a}
+body[data-theme="dark"] .file-card .f-name,body[data-theme="night"] .file-card .f-name{color:#f8fafc}
+.file-card .f-meta{font-size:.65rem;color:#64748b;word-break:break-all}
+.file-actions{display:flex;gap:4px;flex-wrap:wrap}
+.file-preview-box{background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center}
+body[data-theme="dark"] .file-preview-box,body[data-theme="night"] .file-preview-box{background:#1e293b;border-color:#334155}
+.file-preview-box img{max-width:100%;max-height:420px;border-radius:8px}
+.file-preview-box iframe{width:100%;height:420px;border:none;border-radius:8px}
+.file-btn{background:rgba(59,130,246,.15);color:#1e40af;border:1px solid rgba(59,130,246,.35);border-radius:6px;padding:2px 7px;font-size:.7rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.file-btn:hover{background:rgba(59,130,246,.3);border-color:#3b82f6}
+.file-btn.has-files{background:rgba(16,185,129,.15);color:#047857;border-color:rgba(16,185,129,.5)}
+body[data-theme="dark"] .file-btn,body[data-theme="night"] .file-btn{color:#93c5fd}
+body[data-theme="dark"] .file-btn.has-files,body[data-theme="night"] .file-btn.has-files{color:#6ee7b7}
+.doc-type-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.62rem;font-weight:700;background:linear-gradient(135deg,#1e40af,#3730a3);color:#fff;margin-left:4px;letter-spacing:.02em}
+.doc-type-badge.other{background:linear-gradient(135deg,#64748b,#475569)}
+.storage-location{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1.5px dashed #0284c7;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:.72rem}
+body[data-theme="dark"] .storage-location,body[data-theme="night"] .storage-location{background:linear-gradient(135deg,#0c4a6e,#082f49);border-color:#38bdf8;color:#e2e8f0}
+#supervisionModal .modal-body{min-height:70vh}
+.sup-cat-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.sup-cat-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .2s;position:relative;text-align:center;min-height:92px}
+body[data-theme="dark"] .sup-cat-btn,body[data-theme="night"] .sup-cat-btn{background:#0f172a;border-color:#334155;color:#cbd5e1}
+.sup-cat-btn:hover{border-color:#0284c7;transform:translateY(-2px);box-shadow:0 4px 12px rgba(2,132,199,.2)}
+.sup-cat-btn.active{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#0284c7;color:#fff;box-shadow:0 6px 16px rgba(2,132,199,.4)}
+.sup-cat-btn .cat-icon{font-size:1.5rem;line-height:1}
+.sup-cat-btn .cat-label{font-size:.82rem;line-height:1.2}
+.sup-cat-btn .cat-count{position:absolute;top:4px;right:6px;background:#ef4444;color:#fff;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:10px;min-width:20px;text-align:center}
+.sup-cat-btn.active .cat-count{background:#fbbf24;color:#0f172a}
+.sup-upload-card{background:#f8fafc;border:2px dashed #0284c7;border-radius:12px;padding:12px;margin-bottom:14px}
+body[data-theme="dark"] .sup-upload-card,body[data-theme="night"] .sup-upload-card{background:#0f172a;border-color:#38bdf8}
+.sup-file-card{border:1px solid #e2e8f0;border-radius:12px;margin-bottom:10px;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+body[data-theme="dark"] .sup-file-card,body[data-theme="night"] .sup-file-card{background:#0f172a;border-color:#334155}
+.sup-file-header{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.sup-file-title{font-weight:700;font-size:.86rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sup-file-title a{color:#0284c7;text-decoration:none;word-break:break-all}
+body[data-theme="dark"] .sup-file-title a,body[data-theme="night"] .sup-file-title a{color:#7dd3fc}
+.sup-file-meta{font-size:.68rem;color:#64748b;display:flex;gap:8px;flex-wrap:wrap}
+.sup-file-note{margin-top:6px;background:#fef3c7;border-left:3px solid #d97706;padding:4px 8px;border-radius:6px;font-size:.7rem;color:#78350f}
+body[data-theme="dark"] .sup-file-note,body[data-theme="night"] .sup-file-note{background:rgba(217,119,6,.2);color:#fde68a}
+.sup-file-actions{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid #e2e8f0;background:#f8fafc}
+body[data-theme="dark"] .sup-file-actions,body[data-theme="night"] .sup-file-actions{background:#1e293b;border-color:#334155}
+.sup-file-actions .btn{flex:1 1 auto;min-width:80px;font-size:.72rem;font-weight:700}
+.sup-preview-box{background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center}
+body[data-theme="dark"] .sup-preview-box,body[data-theme="night"] .sup-preview-box{background:#1e293b;border-color:#334155}
+.sup-preview-box img{max-width:100%;max-height:360px;border-radius:8px}
+.sup-preview-box iframe{width:100%;height:360px;border:none;border-radius:8px}
+.mobile-task-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.05);transition:transform .15s}
+.mobile-task-card:active{transform:scale(.99)}
+body[data-theme="dark"] .mobile-task-card,body[data-theme="night"] .mobile-task-card{background:#1e293b;border-color:#334155}
+.mobile-task-card.task-highlight{animation:taskHighlight 2.5s ease-in-out;border-color:#f59e0b}
+.mtc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.mtc-seqno{font-size:.7rem;font-weight:800;color:#0369a1;background:rgba(2,132,199,.1);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.mtc-inst{font-size:.66rem;color:#64748b;text-align:right;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtc-task{font-size:.82rem;font-weight:600;color:#0f172a;margin-bottom:8px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body[data-theme="dark"] .mtc-task,body[data-theme="night"] .mtc-task{color:#f8fafc}
+.mtc-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;padding:8px 6px;background:#f8fafc;border-radius:8px}
+body[data-theme="dark"] .mtc-metrics,body[data-theme="night"] .mtc-metrics{background:#0f172a}
+.mtc-metric{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.mtc-metric small{font-size:.6rem;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.mtc-metric strong{font-size:.88rem;color:#0f172a;word-break:break-all}
+body[data-theme="dark"] .mtc-metric strong,body[data-theme="night"] .mtc-metric strong{color:#f8fafc}
+.mobile-actual-input{width:68px!important;font-size:.78rem!important;padding:3px 4px!important;border-width:1.5px!important}
+.mtc-perf .perf-badge{font-size:.7rem;padding:2px 6px}
+.mtc-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed #e2e8f0}
+body[data-theme="dark"] .mtc-footer,body[data-theme="night"] .mtc-footer{border-color:#334155}
+.mtc-dept{font-size:.65rem;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:6px;font-weight:600}
+body[data-theme="dark"] .mtc-dept,body[data-theme="night"] .mtc-dept{background:#334155;color:#cbd5e1}
+.mtc-actions{display:flex;gap:4px}
+.mtc-actions .btn{padding:4px 8px;font-size:.7rem}
+@media (max-width:767.98px){
+  body{font-size:.82rem;padding-bottom:68px}
+  .stat-card{padding:8px 10px!important}
+  .stat-card .small{font-size:.62rem}
+  .stat-card h4{font-size:1.05rem}
+  .stats-row{margin-bottom:8px!important}
+  .stats-row>.col{padding:3px}
+  .top-header-bar{padding-bottom:6px!important;margin-bottom:8px!important}
+  .top-header-bar h1{font-size:.82rem!important}
+  .top-header-bar .dashboard-logo{max-height:30px}
+  .top-header-bar .btn-sm{font-size:.7rem;padding:3px 8px}
+  .top-header-bar .btn-info,.top-header-bar .btn-outline-primary{display:none}
+  .task-box{padding:8px 10px}
+  .task-box .box-title{font-size:.78rem}
+  .task-btn-grid{max-height:130px}
+  .task-btn{min-width:calc(50% - 3px);max-width:none;padding:7px 9px;font-size:.68rem}
+  .task-btn .u-title{font-size:.68rem;-webkit-line-clamp:2}
+  .inst-badge{min-width:calc(50% - 4px);flex:1 1 calc(50% - 4px);max-width:none;padding:8px 10px}
+  .inst-badge .inst-pct{font-size:1.3rem}
+  .inst-badge .inst-name{font-size:.68rem}
+  .inst-badge .inst-counts{font-size:.65rem}
+  .modal-fullscreen-md-down .modal-body{padding:10px!important}
+  .modal-footer{padding:6px 10px!important}
+  .modal-footer .btn{font-size:.78rem}
+  .file-card-header{padding:8px}
+  .file-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
+  .file-actions .btn,.file-actions a.btn{font-size:.72rem;padding:5px}
+  .login-card{padding:24px 20px 20px!important}
+  .login-title{font-size:1.1rem!important}
+  .login-subtitle{font-size:.72rem}
+  .login-logo{max-height:70px}
+  .login-btn{font-size:.9rem!important;padding:12px!important}
+  .login-input-group{padding:10px 12px!important}
+  .inline-actual{width:70px;font-size:.78rem}
+  .row-cols-md-5>.col{flex:0 0 auto;width:50%}
+  .sup-cat-bar{gap:6px}
+  .sup-cat-btn{padding:10px 4px;min-height:84px;font-size:.72rem}
+  .sup-cat-btn .cat-icon{font-size:1.2rem}
+  .sup-cat-btn .cat-label{font-size:.7rem}
+  .sup-file-actions .btn{font-size:.68rem;padding:4px 6px;min-width:60px}
+  .sup-preview-box img{max-height:260px}
+  .sup-preview-box iframe{height:280px}
+  #supervisionModal .modal-body{min-height:auto;padding:10px!important}
+}
+@media (max-width:400px){
+  .mtc-metrics{grid-template-columns:1fr 1fr 1fr;gap:4px;padding:6px 4px}
+  .mtc-metric small{font-size:.55rem}
+  .mtc-metric strong{font-size:.82rem}
+  .mtc-task{font-size:.78rem}
+  .task-btn{min-width:100%;max-width:none}
+  .stat-card h4{font-size:.95rem}
+}
+@media (min-width:768px){.mobile-task-list{display:none!important}}
+@media (max-width:767.98px){.desktop-table-container{display:none!important}.mobile-task-list{display:block!important}}
+body.mobile-mode .desktop-table-container{display:none!important}
+body.mobile-mode .mobile-task-list{display:block!important}
+body.mobile-mode .mobile-bottom-bar{display:flex!important}
+body.mobile-mode .mobile-nav-bar{display:flex!important}
+body.mobile-mode .top-header-bar .btn-info,
+body.mobile-mode .top-header-bar .btn-outline-primary{display:none!important}
+body.mobile-mode .stats-row>.col{flex:0 0 auto;width:50%}
+body.mobile-mode .stat-card{padding:8px 10px!important}
+body.mobile-mode .stat-card .small{font-size:.62rem}
+body.mobile-mode .stat-card h4{font-size:1.05rem}
+body.mobile-mode .task-btn{min-width:calc(50% - 3px);max-width:none;padding:7px 9px;font-size:.68rem}
+body.mobile-mode .inst-badge{min-width:calc(50% - 4px);flex:1 1 calc(50% - 4px);max-width:none;padding:8px 10px}
+body.mobile-mode .inst-badge .inst-pct{font-size:1.3rem}
+body.mobile-mode .file-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
+body.mobile-mode .file-actions .btn,body.mobile-mode .file-actions a.btn{font-size:.72rem;padding:5px}
+body.mobile-mode #ethiopianClockWidget{position:relative!important;margin:6px 8px!important;padding:8px 12px!important;min-width:auto!important;animation:none!important;border-radius:10px!important;pointer-events:auto}
+body.mobile-mode .sup-cat-bar{gap:6px}
+body.mobile-mode .sup-cat-btn{padding:10px 4px;min-height:84px;font-size:.72rem}
+body.mobile-mode .sup-cat-btn .cat-icon{font-size:1.2rem}
+body.mobile-mode .sup-cat-btn .cat-label{font-size:.7rem}
+.spinner-inline{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:4px}
+@media print{@page{size:A4 landscape;margin:10mm 8mm}html,body{width:100%!important;max-width:100%!important;background:#fff!important;color:#000!important;font-size:9pt!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}#printReportHeader{display:block!important;text-align:center;margin-bottom:8px!important;border-bottom:2px solid #000!important;padding-bottom:6px!important}#systemLoadingOverlay,#loginViewSection,.offcanvas-backdrop,.modal-backdrop,.mobile-bottom-bar,.mobile-nav-bar,.sidebar,.offcanvas,.btn,.modal,.d-print-none,.no-plan-print-hide,#saveToast,#mainTitle,.top-header-bar,#ethiopianClockWidget,.filter-bar,#taskStatusPanel,#institutionPanel,.stats-row,.no-print,.mobile-task-list{display:none!important}.container-fluid,.row,.col-md-10,.col-md-2{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}.table-container{max-height:none!important;overflow:visible!important}.card,.card-header,.card-body{border:none!important;box-shadow:none!important;background:transparent!important;padding:2px 0!important;animation:none!important}table{width:100%!important;border-collapse:collapse!important;table-layout:auto!important}thead{display:table-header-group!important}th,td{border:1px solid #000!important;padding:3px 4px!important;color:#000!important;font-size:8pt!important;white-space:normal!important;word-wrap:break-word!important}th{background:#f0f0f0!important;font-weight:bold}tr{page-break-inside:avoid}*{color:#000!important;text-shadow:none!important;box-shadow:none!important}table td *,table th *,.badge,.perf-badge{color:#000!important;background-color:transparent!important;border:1px solid #000!important;padding:1px 3px}.task-cell{-webkit-line-clamp:unset!important;max-width:none!important}}
+</style>
+</head>
+<body data-theme="light">
+<div id="systemLoadingOverlay">
+  <div class="text-center p-4">
+    <img src="https://lh3.googleusercontent.com/d/1QbRk9Dvp0Zn7Rb8_SfZi1YWreCTdx80F" alt="Logo" style="max-height:95px" class="mb-3">
+    <h4 class="fw-bold mb-2 text-warning">ሲስተሙ በመክፈት ላይ<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></h4>
+    <div class="spinner-border text-info mb-3" role="status" style="width:3.2rem;height:3.2rem"></div>
+    <p class="text-light small mb-0">ከሲስተም ጋር በመገናኘት ላይ...</p>
+  </div>
+</div>
+<div id="loginViewSection">
+  <div class="login-card">
+    <div class="text-center mb-4">
+      <img src="https://lh3.googleusercontent.com/d/1QbRk9Dvp0Zn7Rb8_SfZi1YWreCTdx80F" alt="Logo" class="login-logo mb-3">
+      <h4 class="login-title mb-1">የአዲስ አበባ ትራንስፖርት ቢሮ</h4>
+      <p class="login-subtitle mb-2">የ90 ቀን ዕቅድ መከታተያ ሲስተም</p>
+      <span class="login-badge"><i class="fas fa-cloud"></i> እንኳን ደህና መጡ!</span>
+    </div>
+    <div id="loginStepUsername">
+      <div class="login-input-group">
+        <label><i class="fas fa-user-shield"></i> የተጠቃሚ ስም</label>
+        <input type="text" id="usernameInput" placeholder="የተጠቃሚ ስም ያስገቡ" autocomplete="username" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();checkUsernameStep();}">
+        <div id="usernameError" class="login-error"></div>
+      </div>
+      <button class="login-btn" id="continueBtn" onclick="checkUsernameStep()"><i class="fas fa-arrow-right me-2"></i> ቀጥል</button>
+    </div>
+    <div id="loginStepPassword" style="display:none;">
+      <div class="login-input-group">
+        <label><i class="fas fa-user-check"></i> የተጠቃሚ ስም</label>
+        <input type="text" id="usernameDisplay" readonly style="background:rgba(16,185,129,.15)!important;border-color:rgba(16,185,129,.5)!important;color:#6ee7b7!important;font-weight:700;">
+      </div>
+      <div class="login-input-group">
+        <label><i class="fas fa-key"></i> የይለፍ ቃል</label>
+        <div class="d-flex gap-2">
+          <input type="password" id="passwordInput" placeholder="የይለፍ ቃል ያስገቡ" autocomplete="current-password" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();doLogin();}">
+          <button class="btn btn-outline-warning btn-sm px-3" type="button" onclick="togglePasswordVisibility('passwordInput','pwToggleIcon')"><i class="fas fa-eye" id="pwToggleIcon"></i></button>
+        </div>
+        <div id="passwordError" class="login-error"></div>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-secondary" style="flex:1;padding:13px;border-radius:12px;font-weight:800;" onclick="backToUsernameStep()"><i class="fas fa-arrow-left me-1"></i> ተመለስ</button>
+        <button class="login-btn" id="loginBtn" style="flex:2" onclick="doLogin()"><i class="fas fa-sign-in-alt me-2"></i> መግቢያ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="mainAppInterface" style="display:none;padding-bottom:64px">
+  <div class="mobile-nav-bar executive-topbar p-2 d-md-none d-flex justify-content-between align-items-center shadow-sm">
+    <div class="d-flex align-items-center gap-2 text-truncate me-1">
+      <img src="https://lh3.googleusercontent.com/d/1QbRk9Dvp0Zn7Rb8_SfZi1YWreCTdx80F" alt="" style="max-height:32px">
+      <div class="lh-1 text-truncate"><span class="fw-bold text-warning text-truncate d-block" style="font-size:.85rem">የ90 ቀን ዕቅድ</span><span class="text-light small" style="font-size:.7rem" id="mobileUserName">-</span></div>
+    </div>
+    <div class="d-flex align-items-center gap-1">
+      <button class="btn btn-info btn-sm text-white fw-bold px-2 py-1" onclick="openSupervisionPanel()" title="ሱፐርቪዥን"><i class="fas fa-user-tie"></i></button>
+      <button class="btn btn-outline-danger btn-sm px-2 py-1" onclick="confirmMobileLogout()" title="ሎግ አውት"><i class="fas fa-sign-out-alt"></i></button>
+      <button class="btn btn-outline-light btn-sm px-2 py-1" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div class="mobile-bottom-bar d-md-none">
+    <button class="mobile-bottom-bar-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chart-line"></i><span>ዳሽቦርድ</span></button>
+    <button class="mobile-bottom-bar-btn" id="mobileAddPlanBtn" onclick="openPlanModal()"><i class="fas fa-plus-circle"></i><span>ዕቅድ ጨምር</span></button>
+    <button class="mobile-bottom-bar-btn" onclick="openSupervisionPanel()"><i class="fas fa-user-tie"></i><span>ሱፐርቪዥን</span></button>
+    <button class="mobile-bottom-bar-btn" onclick="refreshFromServer()"><i class="fas fa-sync-alt"></i><span>አድስ</span></button>
+    <button class="mobile-bottom-bar-btn" onclick="toggleSidebarMenu()"><i class="fas fa-filter"></i><span>ማጣራት</span></button>
+  </div>
+  <div id="printReportHeader">
+    <div class="d-flex justify-content-between align-items-center px-2">
+      <img src="https://lh3.googleusercontent.com/d/1QbRk9Dvp0Zn7Rb8_SfZi1YWreCTdx80F" alt="Logo">
+      <div class="text-center flex-grow-1">
+        <h5 class="fw-bold mb-0" style="font-size:14pt">የአዲስ አበባ ከተማ አስተዳደር ትራንስፖርት ቢሮ</h5>
+        <h6 class="fw-bold mb-0" style="font-size:12pt">የ90 ቀን ዕቅድ ድርጊት መርሃ-ግብር — አፈፃፀም ሪፖርት</h6>
+        <div class="small mt-1" style="font-size:10pt"><span id="printPeriodName" class="fw-bold"></span> | <span id="printDateStamp"></span></div>
+      </div>
+      <div style="width:60px"></div>
+    </div>
+  </div>
+  <div id="ethiopianClockWidget">
+    <div class="clock-day-name" id="clockDayName">ዛሬ</div>
+    <div class="clock-date" id="clockDate">—</div>
+    <div class="clock-time-row"><span class="clock-time-segment" id="clockHours">12</span><span class="clock-time-colon">:</span><span class="clock-time-segment" id="clockMinutes">00</span><span class="clock-time-colon">:</span><span class="clock-time-segment" id="clockSeconds">00</span><span class="clock-period-badge" id="clockPeriod">ጠዋት</span></div>
+  </div>
+  <div class="container-fluid px-2 px-md-3 px-xl-4">
+    <div class="row g-2">
+      <div class="col-md-2 sidebar p-2 offcanvas-md offcanvas-start" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header d-md-none pb-2 border-bottom border-secondary">
+          <h5 class="offcanvas-title text-white fs-6"><i class="fas fa-shield-alt me-2 text-warning"></i>መቆጣጠሪያ</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"></button>
+        </div>
+        <div class="offcanvas-body flex-column p-0 pt-2 pt-md-0">
+          <h4 class="text-white mb-2 fs-6 d-none d-md-block fw-bold"><i class="fas fa-shield-alt me-2 text-warning"></i>መቆጣጠሪያ</h4>
+          <hr class="text-secondary d-none d-md-block my-2">
+          <div class="mb-2">
+            <label class="form-label text-light small fw-bold mb-1"><i class="fas fa-calendar-alt me-1 text-warning"></i> ወቅት (Period)</label>
+            <select id="periodSelect" class="form-select form-select-sm" onchange="state.currentPeriod=this.value;renderAll();">
+              <option value="all">ሙሉ 90 ቀን</option><option value="d60">60 ቀን</option><option value="d45">45 ቀን</option>
+              <option value="oct">ጥቅምት (ሙሉ ወር)</option><option value="nov">ህዳር (ሙሉ ወር)</option><option value="dec">ታህሳስ (ሙሉ ወር)</option>
+              <option value="oct1">ጥቅምት 1-15</option><option value="oct2">ጥቅምት 16-30</option><option value="nov1">ህዳር 1-15</option><option value="nov2">ህዳር 16-30</option><option value="dec1">ታህሳስ 1-15</option><option value="dec2">ታህሳስ 16-30</option>
+            </select>
+          </div>
+          <div class="mb-2" id="institutionFilterWrap">
+            <label class="form-label text-light small fw-bold mb-1"><i class="fas fa-building me-1 text-info"></i> ተቋም</label>
+            <select id="institutionFilter" class="form-select form-select-sm" onchange="state.filterInstitution=this.value;renderAll();"><option value="all">ሁሉም</option></select>
+          </div>
+          <div class="mb-2" id="deptFilterWrap">
+            <label class="form-label text-light small fw-bold mb-1"><i class="fas fa-user-tag me-1 text-success"></i> የስራ ክፍል</label>
+            <select id="deptFilter" class="form-select form-select-sm" onchange="state.filterDept=this.value;renderAll();"><option value="all">ሁሉም</option></select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-light small fw-bold mb-1"><i class="fas fa-search me-1 text-warning"></i> ፍለጋ</label>
+            <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="ተግባር / ተቋም..." oninput="state.search=this.value;renderAll();">
+          </div>
+        </div>
+      </div>
+      <div class="col-md-10 ms-sm-auto px-2 py-2">
+        <div class="top-header-bar d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom gap-2 flex-wrap">
+          <div class="d-flex align-items-center gap-2">
+            <img src="https://lh3.googleusercontent.com/d/1QbRk9Dvp0Zn7Rb8_SfZi1YWreCTdx80F" alt="" class="dashboard-logo">
+            <div><h1 class="h6 fw-bold mb-0" id="mainTitle">የ90 ቀን ዕቅድ አስተዳደር ዳሽቦርድ</h1><div class="mt-1"><span id="statusBadge" class="badge bg-success"><i class="fas fa-cloud me-1"></i>ሲስተም ተገናኝቷል</span></div></div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-success btn-sm fw-bold" id="addPlanBtnTop" onclick="openPlanModal()"><i class="fas fa-plus me-1"></i> አዲስ ዕቅድ</button>
+            <button class="btn btn-info btn-sm fw-bold text-white d-none d-md-inline-flex" onclick="openSupervisionPanel()"><i class="fas fa-user-tie me-1"></i> ሱፐርቪዥን ቡድን</button>
+            <button class="btn btn-outline-primary btn-sm fw-bold" onclick="refreshFromServer()"><i class="fas fa-sync-alt me-1"></i> አድስ</button>
+            <button class="btn btn-outline-secondary btn-sm fw-bold" onclick="openPrintModal()" title="ህትመት"><i class="fas fa-print"></i></button>
+            <div class="dropdown">
+              <button class="btn btn-dark btn-sm dropdown-toggle fw-bold border-secondary" data-bs-toggle="dropdown" data-bs-auto-close="outside"><i class="fas fa-sliders-h text-warning"></i></button>
+              <ul class="dropdown-menu dropdown-menu-end p-3 shadow-lg" style="min-width:250px">
+                <li class="mb-3">
+                  <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-palette me-1 text-warning"></i> የገጽታ ቀለም</label>
+                  <select id="themeSelect" class="form-select form-select-sm" onchange="handleThemeChange(this.value)">
+                    <option value="light">ብሩህ (Light)</option><option value="dark">ጨለማ (Dark)</option><option value="night">የሌሊት (Night)</option><option value="ocean">የውቅያኖስ (Ocean)</option><option value="emerald">ኤመራልድ (Emerald)</option>
+                  </select>
+                </li>
+                <li><hr class="dropdown-divider my-2"></li>
+                <li><button class="btn btn-danger btn-sm w-100 text-start fw-bold" onclick="handleLogout()"><i class="fas fa-sign-out-alt me-2"></i> ሎግ አውት</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div id="welcomeUserBanner" class="alert alert-success py-1 px-3 mb-2 d-none align-items-center justify-content-between shadow-sm">
+          <div class="d-flex align-items-center"><i class="fas fa-user-circle fa-lg me-2 text-success"></i><span class="fw-bold">እንኳን ደህና መጡ <span id="welcomeUserName" class="text-primary fw-bold"></span>!</span></div>
+          <button class="btn btn-sm btn-outline-success" onclick="document.getElementById('welcomeUserBanner').classList.add('d-none');document.getElementById('welcomeUserBanner').classList.remove('d-flex');"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="standardReportSection">
+          <div class="row g-2 mb-2 row-cols-2 row-cols-sm-3 row-cols-md-5 stats-row">
+            <div class="col"><div class="stat-card stat-primary h-100"><div class="text-muted small fw-bold text-truncate">ጠቅላላ ተግባራት</div><h4 class="fw-bold mb-0 text-primary mt-1" id="cardTotalTasks">0</h4></div></div>
+            <div class="col"><div class="stat-card stat-success h-100"><div class="text-muted small fw-bold text-truncate">ዕቅዳቸውን ያሳኩ (≥100%)</div><h4 class="fw-bold text-success mb-0 mt-1" id="cardAchievedTasks">0</h4></div></div>
+            <div class="col"><div class="stat-card stat-warning h-100"><div class="text-muted small fw-bold text-truncate">አጠቃላይ አፈፃፀም</div><h4 class="fw-bold mb-0 mt-1" id="cardOverallPct">—</h4></div></div>
+            <div class="col"><div class="stat-card stat-info h-100"><div class="text-muted small fw-bold text-truncate">የተመረጠው ወቅት</div><h4 class="fw-bold text-info mb-0 mt-1" id="cardPeriodLabel">-</h4></div></div>
+            <div class="col"><div class="stat-card stat-danger h-100"><div class="text-muted small fw-bold text-truncate">ያልተከናወኑ (0%)</div><h4 class="fw-bold text-danger mb-0 mt-1" id="cardUnperformed">0</h4></div></div>
+          </div>
+          <div id="taskStatusPanel" class="no-print">
+            <div class="task-box unperf">
+              <div class="box-header"><span class="box-title unperf"><i class="fas fa-exclamation-triangle me-1"></i> ያልተከናወኑ ተግባራት (0%) — <span id="unperfPeriodLabel"></span></span><span class="box-count" id="unperfCount">0</span></div>
+              <div class="task-btn-grid" id="unperfGrid"></div>
+            </div>
+            <div class="task-box done">
+              <div class="box-header"><span class="box-title done"><i class="fas fa-check-circle me-1"></i> የተከናወኑ ተግባራት (≥100%) — <span id="donePeriodLabel"></span></span><span class="box-count" id="doneCount">0</span></div>
+              <div class="task-btn-grid" id="doneGrid"></div>
+            </div>
+          </div>
+          <div id="institutionPanel" class="no-print">
+            <div class="panel-header">
+              <span class="panel-title"><i class="fas fa-building me-1"></i> በተቋም አጠቃላይ አፈፃፀም — <span id="instPeriodLabel" class="text-muted" style="font-weight:600;font-size:.75rem"></span></span>
+              <span class="badge bg-info text-dark" style="font-size:.68rem"><span style="color:#dc2626">●</span> ቀይ &lt;50% <span style="color:#d97706;margin-left:8px">●</span> ቢጫ 50-90% <span style="color:#059669;margin-left:8px">●</span> አረንጓዴ &gt;90%</span>
+            </div>
+            <div class="inst-grid" id="instGrid"></div>
+          </div>
+          <div class="card shadow-sm rounded mb-2">
+            <div class="card-header py-1 px-2 d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
+              <h5 class="mb-0 fs-6 fw-bold"><i class="fas fa-table me-2 text-primary"></i> የ90 ቀን ዕቅድ ሰንጠረዥ <span class="badge bg-warning text-dark ms-1" id="tableCountBadge">0</span></h5>
+              <div class="d-flex gap-2"><span class="badge bg-success align-self-center" id="lastSyncBadge" style="font-size:.65rem"></span></div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-container desktop-table-container">
+                <table class="table table-bordered table-hover mb-0 text-center" id="performanceTable">
+                  <thead class="table-dark sticky-top" id="tableHeaderRow"></thead>
+                  <tbody id="tableBody"></tbody>
+                </table>
+              </div>
+              <div class="mobile-task-list p-2" id="mobileTaskBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="planItemModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-xl modal-fullscreen-md-down modal-dialog-scrollable modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white py-2">
+        <h5 class="modal-title fs-6 fw-bold" id="planItemModalTitle"><i class="fas fa-clipboard-list me-2"></i>ዕቅድ</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <input type="hidden" id="planSheetRow">
+        <div class="row g-2 mb-2">
+          <div class="col-md-2 col-6"><label class="form-label small fw-bold">ተ.ቁ</label><input type="text" id="planSeqNo" class="form-control form-control-sm"></div>
+          <div class="col-md-3 col-6"><label class="form-label small fw-bold">ክላስተር</label><input type="text" id="planCluster" class="form-control form-control-sm"></div>
+          <div class="col-md-3"><label class="form-label small fw-bold">ተቋም <span class="text-danger">*</span></label><input type="text" id="planInstitution" class="form-control form-control-sm"></div>
+          <div class="col-md-4"><label class="form-label small fw-bold">የስራ ክፍል</label><input type="text" id="planDept" class="form-control form-control-sm"></div>
+        </div>
+        <div class="mb-2"><label class="form-label small fw-bold">ግብ</label><input type="text" id="planGoal" class="form-control form-control-sm"></div>
+        <div class="mb-2"><label class="form-label small fw-bold">ዝርዝር ተግባር <span class="text-danger">*</span></label><textarea id="planTask" class="form-control form-control-sm" rows="2"></textarea></div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-2 col-6"><label class="form-label small fw-bold">መለኪያ</label><input type="text" id="planUnit" class="form-control form-control-sm" onchange="updateModalComputedFields()"></div>
+          <div class="col-md-2 col-6"><label class="form-label small fw-bold text-primary">ጠቅላላ ኢላማ</label><input type="number" step="any" id="planTotalTarget" class="form-control form-control-sm border-primary fw-bold" oninput="updateModalComputedFields()"></div>
+          <div class="col-md-2 col-4"><label class="form-label small fw-bold">ኢላማ ጥቅምት</label><input type="number" step="any" id="planOct" class="form-control form-control-sm border-primary bg-light" readonly></div>
+          <div class="col-md-2 col-4"><label class="form-label small fw-bold">ኢላማ ህዳር</label><input type="number" step="any" id="planNov" class="form-control form-control-sm border-primary bg-light" readonly></div>
+          <div class="col-md-2 col-4"><label class="form-label small fw-bold">ኢላማ ታህሳስ</label><input type="number" step="any" id="planDec" class="form-control form-control-sm border-primary bg-light" readonly></div>
+        </div>
+        <div class="border rounded p-2 mb-3 bg-light">
+          <div class="fw-bold small text-dark mb-2"><i class="fas fa-calendar-check me-1 text-success"></i> ወርሃዊ ክንውን — ከ15 ቀን በራስ-ሰር ይሰላል (ገቢ አይደለም)</div>
+          <div class="row g-2">
+            <div class="col-md-4 col-4"><label class="form-label small fw-bold">ክንውን ጥቅምት</label><input type="number" step="any" id="pa_oct" class="form-control form-control-sm border-success bg-light" readonly></div>
+            <div class="col-md-4 col-4"><label class="form-label small fw-bold">ክንውን ህዳር</label><input type="number" step="any" id="pa_nov" class="form-control form-control-sm border-success bg-light" readonly></div>
+            <div class="col-md-4 col-4"><label class="form-label small fw-bold">ክንውን ታህሳስ</label><input type="number" step="any" id="pa_dec" class="form-control form-control-sm border-success bg-light" readonly></div>
+          </div>
+        </div>
+        <div class="border rounded p-2 mb-3 bg-light">
+          <div class="fw-bold small text-dark mb-2"><i class="fas fa-calendar-alt me-1 text-warning"></i> የግማሽ-ወር ኢላማ እና ክንውን</div>
+          <div class="table-responsive">
+            <table class="half-grid">
+              <thead>
+                <tr><th rowspan="2" style="background:#0f172a">ዓይነት</th><th colspan="2" class="month-head">ጥቅምት</th><th colspan="2" class="month-head">ህዳር</th><th colspan="2" class="month-head">ታህሳስ</th></tr>
+                <tr><th>1-15</th><th>16-30</th><th>1-15</th><th>16-30</th><th>1-15</th><th>16-30</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-bold">ኢላማ</td>
+                  <td class="tgt-cell"><input type="number" step="any" id="ht_oct1" oninput="updateModalComputedFields()"></td><td class="tgt-cell"><input type="number" step="any" id="ht_oct2" oninput="updateModalComputedFields()"></td>
+                  <td class="tgt-cell"><input type="number" step="any" id="ht_nov1" oninput="updateModalComputedFields()"></td><td class="tgt-cell"><input type="number" step="any" id="ht_nov2" oninput="updateModalComputedFields()"></td>
+                  <td class="tgt-cell"><input type="number" step="any" id="ht_dec1" oninput="updateModalComputedFields()"></td><td class="tgt-cell"><input type="number" step="any" id="ht_dec2" oninput="updateModalComputedFields()"></td>
+                </tr>
+                <tr>
+                  <td class="fw-bold">ክንውን</td>
+                  <td class="act-cell"><input type="number" step="any" id="ha_oct1" class="border-success" oninput="updateModalComputedFields()"></td><td class="act-cell"><input type="number" step="any" id="ha_oct2" class="border-success" oninput="updateModalComputedFields()"></td>
+                  <td class="act-cell"><input type="number" step="any" id="ha_nov1" class="border-success" oninput="updateModalComputedFields()"></td><td class="act-cell"><input type="number" step="any" id="ha_nov2" class="border-success" oninput="updateModalComputedFields()"></td>
+                  <td class="act-cell"><input type="number" step="any" id="ha_dec1" class="border-success" oninput="updateModalComputedFields()"></td><td class="act-cell"><input type="number" step="any" id="ha_dec2" class="border-success" oninput="updateModalComputedFields()"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer py-2">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">ሰርዝ</button>
+        <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="savePlanItem()"><i class="fas fa-save me-1"></i> ወደ ሲስተም አስቀምጥ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="taskFilesModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-fullscreen-md-down modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white py-2">
+        <h5 class="modal-title fs-6 fw-bold"><i class="fas fa-paperclip me-2"></i>የተግባር ፋይሎች / ሰነዶች</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <div class="alert alert-info py-2 small mb-3"><strong>ተግባር፡</strong> <span id="filesTaskName" class="fw-bold"></span></div>
+        <div class="storage-location" id="taskStorageLocation">
+          <div class="fw-bold"><i class="fas fa-box-archive me-1 text-primary"></i> የሀርድ ኮፒ ማስቀመጫ ማስታወሻ</div>
+          <div class="small text-muted mt-1">እያንዳንዱ ፋይል ሀርድ ኮፒ (hard copy) የት እንደተቀመጠ ከታች ባለው ፎርም ይመዝገቡ።</div>
+        </div>
+        <div class="border rounded p-2 mb-3 bg-light">
+          <div class="fw-bold small mb-2 text-dark"><i class="fas fa-upload me-1 text-success"></i> ፋይል ከኮምፒውተር / ስልክ ምረጥ</div>
+          <div class="row g-2 align-items-end">
+            <div class="col-md-3 col-6"><label class="form-label small fw-bold mb-1">የሰነድ ባህሪ <span class="text-danger">*</span></label><select id="taskDocType" class="form-select form-select-sm"></select></div>
+            <div class="col-md-3 col-6"><label class="form-label small fw-bold mb-1">ፋይል</label><input type="file" id="taskFileInput" class="form-control form-control-sm"></div>
+            <div class="col-md-4"><label class="form-label small fw-bold mb-1">የሀርድ ኮፒ ማስቀመጫ ቦታ</label><input type="text" id="taskStorageNote" class="form-control form-control-sm" placeholder="ለምሳሌ: ካቢኔ ቁ. 3፣ ማህደር ቁ. 12"></div>
+            <div class="col-md-2"><button class="btn btn-success btn-sm w-100 fw-bold" id="uploadFileBtn" onclick="uploadTaskFile()"><i class="fas fa-cloud-upload-alt me-1"></i> አስቀምጥ</button></div>
+          </div>
+        </div>
+        <div class="fw-bold small text-dark mb-2"><i class="fas fa-list me-1"></i> የተያያዙ ፋይሎች (<span id="filesCountBadge">0</span>)</div>
+        <div id="taskFilesList"></div>
+      </div>
+      <div class="modal-footer py-2"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">ዝጋ</button></div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="supervisionModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-fullscreen-md-down modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header text-white py-2" style="background:linear-gradient(135deg,#0369a1,#0284c7)">
+        <h5 class="modal-title fs-6 fw-bold"><i class="fas fa-user-tie me-2"></i>የሱፐርቪዥን ቡድን የሰነድ ማዕከል</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-2 p-md-3">
+        <div class="alert alert-info py-2 small mb-2 d-none d-md-block"><i class="fas fa-info-circle me-1"></i> ይህ ፓኔል ለሱፐርቪዥን ቡድን ራሱን የቻለ የሰነድ ማዕከል ነው። ከዋናው ዕቅድ ተግባራት ጋር አይደባለቅም።</div>
+        <div id="supCategoryBar" class="sup-cat-bar"></div>
+        <div id="supActiveContent"></div>
+      </div>
+      <div class="modal-footer py-2">
+        <span class="badge bg-secondary me-auto" id="supTotalBadge">0 ሰነዶች</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">ዝጋ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="printOrientationModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff">
+        <h5 class="modal-title fs-6 fw-bold"><i class="fas fa-print me-2 text-warning"></i>የህትመት አቅጣጫ</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center p-3">
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-primary fw-bold py-3" onclick="executePrint('portrait')"><i class="fas fa-file-alt fa-2x d-block mb-1"></i>ቁም (Portrait)</button>
+          <button class="btn btn-outline-success fw-bold py-3" onclick="executePrint('landscape')"><i class="fas fa-file fa-2x d-block mb-1"></i>ተኝቶ (Landscape)</button>
+        </div>
+      </div>
+      <div class="modal-footer py-2"><button type="button" class="btn btn-secondary btn-sm w-100" data-bs-dismiss="modal">ሰርዝ</button></div>
+    </div>
+  </div>
+</div>
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="saveToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+    <div class="d-flex"><div class="toast-body" id="saveToastMsg">ተቀምጧል!</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtHqwNAfQ_A5XavpugPHk3yV7VBiHYTJylaXPc47RI3410d4wGFj4gex4U5n9FXfke/exec';
+const DOC_TYPES = ['ዕቅድ','TOR','የጥናት ሰነድ','ግብረ መልስ','ሪፖርት','የፋይዳ ግምገማ','መመሪያ','አዋጅ','ደንብ','ማንዋል','ሰርኩላር','መጠይቅ','ቼክሊስት','ደብዳቤ','የተመዘገበ ውጤት'];
+const SUPERVISION_CATEGORIES = [{key:'ዕቅድ',label:'ዕቅድ',icon:'📋'},{key:'TOR',label:'TOR',icon:'📄'},{key:'ሪፖርት',label:'ሪፖርት',icon:'📊'},{key:'ግብረ መልስ',label:'ግብረ መልስ',icon:'💬'}];
+const ETH_DAYS = ['እሁድ','ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','አርብ','ቅዳሜ'];
+const ETH_EPOCH = 1724221;
+const ETH_MONTHS = ['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜ'];
+const HALF_KEYS = ['oct1','oct2','nov1','nov2','dec1','dec2'];
+const PERIOD_LABELS = {all:'ሙሉ 90 ቀን',d60:'60 ቀን',d45:'45 ቀን',oct:'ጥቅምት',nov:'ህዳር',dec:'ታህሳስ',oct1:'ጥቅምት 1-15',oct2:'ጥቅምት 16-30',nov1:'ህዳር 1-15',nov2:'ህዳር 16-30',dec1:'ታህሳስ 1-15',dec2:'ታህሳስ 16-30'};
+const SESSION_KEY = 'aabtb_session';
+const LAST_USER_KEY = 'aabtb_lastUser';
+const SESSION_MAX_AGE = 8 * 60 * 60 * 1000;
+const IDLE_TIMEOUT = 15 * 60 * 1000;
+const THEME_KEY = 'aabtb_theme';
+let state = {currentUser:null,plans:[],currentPeriod:'all',filterInstitution:'all',filterDept:'all',search:'',lastSync:null,currentFilesSheetRow:null,supervisionFiles:[],currentSupervisionCategory:'ዕቅድ'};
+let idleTimer = null;
+let lastActivityTs = 0;
+let clockInterval = null;
+
+function saveSession(user) { try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({user:user, ts:Date.now()})); localStorage.setItem(LAST_USER_KEY, user.name || ''); } catch(e) {} }
+function loadSession() { try { const raw = sessionStorage.getItem(SESSION_KEY); if (!raw) return null; const data = JSON.parse(raw); if (!data || !data.user || !data.ts) return null; if (Date.now() - data.ts > SESSION_MAX_AGE) { clearSession(); return null; } return data.user; } catch(e) { return null; } }
+function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {} }
+function getLastUserHint() { try { return localStorage.getItem(LAST_USER_KEY) || ''; } catch(e) { return ''; } }
+function resetIdleTimer() {
+  lastActivityTs = Date.now();
+  if (idleTimer) clearTimeout(idleTimer);
+  if (!state.currentUser) return;
+  idleTimer = setTimeout(() => {
+    if (state.currentUser) {
+      showToast('ለ ' + (IDLE_TIMEOUT/60000) + ' ደቂቃ ስላልተጠቀሙ በራስ-ሰር ወጥተዋል', 'warning');
+      handleLogout();
+    }
+  }, IDLE_TIMEOUT);
+}
+function confirmMobileLogout() { if (!confirm('ከሲስተሙ መውጣት ይፈልጋሉ?\nሌላ ሰው ሲጠቀም እንደገና ሎግ ኢን ማድረግ ይኖርበታል።')) return; handleLogout(); }
+function isMobileDevice() { return window.innerWidth <= 768 || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent); }
+function applyMobileMode() { document.body.classList.toggle('mobile-mode', isMobileDevice()); }
+window.addEventListener('resize', applyMobileMode);
+window.addEventListener('orientationchange', () => setTimeout(applyMobileMode, 200));
+function isAdminOrManager(){ if(!state.currentUser) return false; const r=String(state.currentUser.role||'').trim().toLowerCase(); return r==='admin'||r==='manager'||r==='አድሚን'||r==='ማናጀር'; }
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+function formatNum(n){ if(n===undefined||n===null) return '0'; const num=Number(n); if(isNaN(num)) return '0'; if(Math.abs(num)>=1000000) return (num/1000000).toFixed(2)+'M'; if(Math.abs(num)>=1000) return num.toLocaleString('en-US',{maximumFractionDigits:1}); return num.toLocaleString('en-US',{maximumFractionDigits:2}); }
+function formatBytes(b){ if(!b) return ''; if(b<1024) return b+' B'; if(b<1024*1024) return (b/1024).toFixed(1)+' KB'; return (b/1024/1024).toFixed(2)+' MB'; }
+function gregToJDN(date){ const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate(); const a=Math.floor((14-m)/12); const y2=y+4800-a,m2=m+12*a-3; return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045; }
+function ethToJDN(y,m,d){ return d+30*(m-1)+(y-1)*365+Math.floor(y/4)+ETH_EPOCH-1; }
+function jdnToEth(jdn){ const year=Math.floor((4*(jdn-ETH_EPOCH)+1463)/1461); const month=Math.floor((jdn-ethToJDN(year,1,1))/30)+1; const day=jdn-ethToJDN(year,month,1)+1; return {year,month,day}; }
+function gregToEth(date){ return jdnToEth(gregToJDN(new Date(date))); }
+function ethDateStr(y,m,d){ return `${ETH_MONTHS[m-1]} ${d} ቀን ${y} ዓ.ም`; }
+function gregDateStr(date){ const d=new Date(date); return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`; }
+
+function isPercentUnit(unit){
+  const u = String(unit || '').toLowerCase();
+  return u.includes('%') || u.includes('መቶ') || u.includes('percent') || u.includes('pct');
+}
+function isCumulativePercentUnit(unit){
+  const u = String(unit || '').toLowerCase().replace(/\s+/g,'');
+  return u.includes('እየጨመረ') || u.includes('የሚሄድ') || u.includes('አዳጊ') ||
+         u.includes('cumulative') || u.includes('progressive') || u.includes('increasing');
+}
+function getHalvesForPeriod(period){
+  if(period==='all') return ['oct1','oct2','nov1','nov2','dec1','dec2'];
+  if(period==='d60') return ['oct1','oct2','nov1','nov2'];
+  if(period==='d45') return ['oct1','oct2','nov1'];
+  if(period==='oct') return ['oct1','oct2'];
+  if(period==='nov') return ['nov1','nov2'];
+  if(period==='dec') return ['dec1','dec2'];
+  if(HALF_KEYS.includes(period)) return [period];
+  return [];
+}
+function computeMonthlyActualFromHalves(plan, month){
+  const h1 = Number(plan.halfActuals[month+'1'])||0;
+  const h2 = Number(plan.halfActuals[month+'2'])||0;
+  const isPct = isPercentUnit(plan.unit);
+  const isIncr = isPct && isCumulativePercentUnit(plan.unit);
+  if(isPct && !isIncr) return (h1+h2)/2;
+  return h1+h2;
+}
+function isHalfActualField(field){ return /^(oct|nov|dec)[12]Actual$/.test(field); }
+function monthFromHalfField(field){ return field.substring(0,3); }
+async function apiGet(action,params={}){ const qs=new URLSearchParams({action,...params}).toString(); const res=await fetch(SCRIPT_URL+'?'+qs,{redirect:'follow'}); const text=await res.text(); let data; try{ data=JSON.parse(text); }catch(e){ throw new Error('ሲስተም የተሳሳተ ምላሽ መለሰ: '+text.slice(0,100)); } if(data.ok===false&&data.error) throw new Error(data.error); return data; }
+async function apiPost(action,payload={}){ const res=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action,...payload}),redirect:'follow'}); const text=await res.text(); let data; try{ data=JSON.parse(text); }catch(e){ throw new Error('ሲስተም የተሳሳተ ምላሽ መለሰ: '+text.slice(0,100)); } if(data.ok===false&&data.error) throw new Error(data.error); return data; }
+
+// ===== PREVIEW HELPERS (አዲስ) =====
+function getDriveFileId(url) {
+  if (!url) return '';
+  const s = String(url);
+  let m = s.match(/\/file\/d\/([-\w]{25,})/);
+  if (m) return m[1];
+  m = s.match(/[?&]id=([-\w]{25,})/);
+  if (m) return m[1];
+  m = s.match(/\/d\/([-\w]{25,})/);
+  if (m) return m[1];
+  return '';
+}
+function getPreviewUrl(file) {
+  const id = (file && file.fileId) || getDriveFileId(file && file.url) || '';
+  if (!id) return '';
+  const mime = String((file && file.mimeType) || '').toLowerCase();
+  const name = String((file && file.name) || '').toLowerCase();
+
+  // 🖼️ ምስል — Drive thumbnail (በጣም ተስማሚ)
+  const isImage = mime.indexOf('image/') === 0 || /\.(jpg|jpeg|png|gif|webp|bmp|svg)$/.test(name);
+  if (isImage) {
+    return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1600';
+  }
+
+  // 📄 PDF / Office / ሌላ — Drive preview iframe (ለሁሉም ይሰራል)
+  return 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview';
+}
+function buildFilePreview(file) {
+  const id = (file && file.fileId) || getDriveFileId(file && file.url) || '';
+  const mime = String((file && file.mimeType) || '').toLowerCase();
+  const name = String((file && file.name) || '').toLowerCase();
+  const openUrl = (file && file.url) || (id ? 'https://drive.google.com/file/d/' + id + '/view' : '#');
+  const openBtn = `<div class="mt-2"><a href="${escapeHtml(openUrl)}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="fas fa-external-link-alt me-1"></i> በአዲስ ታብ ክፈት</a></div>`;
+
+  if (!id) {
+    return `<div class="alert alert-warning small m-2 text-start"><i class="fas fa-exclamation-triangle me-1"></i><strong>File ID አልተገኘም</strong>${openBtn}</div>`;
+  }
+  const eid = encodeURIComponent(id);
+  const isImage = mime.indexOf('image/') === 0 || /\.(jpg|jpeg|png|gif|webp|bmp|svg)$/.test(name);
+
+  if (isImage) {
+    return `<img src="https://lh3.googleusercontent.com/d/${eid}=w1600" alt="preview"
+      style="max-width:100%;max-height:420px;border-radius:8px"
+      onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${eid}&sz=w1600';">${openBtn}`;
+  }
+  // PDF፣ Word፣ Excel፣ PowerPoint — ሁሉም በDrive preview
+  return `<iframe src="https://drive.google.com/file/d/${eid}/preview" style="width:100%;height:480px;border:none;border-radius:8px" allow="autoplay"></iframe>
+    <div class="mt-1 small text-muted">ካልታየ "በአዲስ ታብ ክፈት" ይጫኑ።</div>${openBtn}`;
+}
+function showToast(msg, type) {
+  const toastEl = document.getElementById('saveToast');
+  const msgEl = document.getElementById('saveToastMsg');
+  if (!toastEl || !msgEl) return;
+  msgEl.textContent = msg;
+  toastEl.classList.remove('bg-success','bg-danger','bg-warning','bg-info');
+  const t = type || 'success';
+  if (t === 'danger') toastEl.classList.add('bg-danger');
+  else if (t === 'warning') toastEl.classList.add('bg-warning');
+  else if (t === 'info') toastEl.classList.add('bg-info');
+  else toastEl.classList.add('bg-success');
+  try { bootstrap.Toast.getOrCreateInstance(toastEl, {delay: 3000}).show(); } catch(e) { console.log(msg); }
+}
+function startClock() { if (clockInterval) clearInterval(clockInterval); updateClock(); clockInterval = setInterval(updateClock, 1000); }
+function updateClock() {
+  const now = new Date();
+  const dayEl = document.getElementById('clockDayName'); if (dayEl) dayEl.textContent = ETH_DAYS[now.getDay()];
+  const ethDate = gregToEth(now);
+  const dateEl = document.getElementById('clockDate'); if (dateEl) dateEl.textContent = ethDateStr(ethDate.year, ethDate.month, ethDate.day);
+  let hours = now.getHours();
+  let period = 'ጠዋት';
+  if (hours >= 12 && hours < 18) period = 'ከሰዓት';
+  else if (hours >= 18 || hours < 6) period = 'ምሽት';
+  let ethHour = hours - 6; if (ethHour < 0) ethHour += 12; if (ethHour === 0) ethHour = 12;
+  const hEl = document.getElementById('clockHours'); if (hEl) hEl.textContent = String(ethHour).padStart(2,'0');
+  const mEl = document.getElementById('clockMinutes'); if (mEl) mEl.textContent = String(now.getMinutes()).padStart(2,'0');
+  const sEl = document.getElementById('clockSeconds'); if (sEl) sEl.textContent = String(now.getSeconds()).padStart(2,'0');
+  const pEl = document.getElementById('clockPeriod'); if (pEl) pEl.textContent = period;
+}
+function toggleSidebarMenu() { const sidebar = document.getElementById('sidebarMenu'); if (!sidebar) return; try { bootstrap.Offcanvas.getOrCreateInstance(sidebar).toggle(); } catch(e) {} }
+function handleThemeChange(theme) { document.body.setAttribute('data-theme', theme); try { localStorage.setItem(THEME_KEY, theme); } catch(e) {} }
+function showError(divId,msg){ const el=document.getElementById(divId); if(!el) return; el.innerHTML='<i class="fas fa-exclamation-triangle me-1"></i>'+escapeHtml(msg); el.style.display='block'; }
+function togglePasswordVisibility(inputId,iconId){ const inp=document.getElementById(inputId),ic=document.getElementById(iconId); if(!inp||!ic) return; if(inp.type==='password'){ inp.type='text'; ic.classList.remove('fa-eye'); ic.classList.add('fa-eye-slash'); } else { inp.type='password'; ic.classList.remove('fa-eye-slash'); ic.classList.add('fa-eye'); } }
+
+async function checkUsernameStep(){
+  const input=document.getElementById('usernameInput'); const name=input.value.trim();
+  document.getElementById('usernameError').style.display='none';
+  if(!name){ showError('usernameError','እባክዎ የተጠቃሚ ስም ያስገቡ!'); input.focus(); return; }
+  const btn=document.getElementById('continueBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner-inline"></span> በማረጋገጥ ላይ...';
+  try{
+    const res=await apiPost('checkUser',{name});
+    if(!res.ok) throw new Error(res.error||'Server error');
+    if(!res.exists){ showError('usernameError','ይህ የተጠቃሚ ስም አልተመዘገበም! እባክዎ በትክክል ይተይቡ።'); input.focus(); return; }
+    document.getElementById('loginStepUsername').style.display='none';
+    document.getElementById('loginStepPassword').style.display='block';
+    document.getElementById('usernameDisplay').value=name;
+    document.getElementById('passwordInput').value='';
+    document.getElementById('passwordError').style.display='none';
+    setTimeout(()=>document.getElementById('passwordInput').focus(),150);
+  }catch(err){ showError('usernameError','ስህተት፦ '+err.message); }
+  finally{ btn.disabled=false; btn.innerHTML='<i class="fas fa-arrow-right me-2"></i> ቀጥል'; }
+}
+function backToUsernameStep(){
+  document.getElementById('loginStepPassword').style.display='none';
+  document.getElementById('loginStepUsername').style.display='block';
+  document.getElementById('passwordInput').value='';
+  document.getElementById('passwordError').style.display='none';
+  const u=document.getElementById('usernameInput'); u.focus(); u.select();
+}
+async function doLogin(){
+  const name=document.getElementById('usernameDisplay').value.trim();
+  const password=document.getElementById('passwordInput').value.trim();
+  const btn=document.getElementById('loginBtn');
+  document.getElementById('passwordError').style.display='none';
+  if(!name){ backToUsernameStep(); showError('usernameError','እባክዎ የተጠቃሚ ስም ያስገቡ!'); return; }
+  if(!password){ showError('passwordError','እባክዎ የይለፍ ቃል ያስገቡ!'); return; }
+  btn.disabled=true; btn.innerHTML='<span class="spinner-inline"></span> በመግባት ላይ...';
+  try{
+    const res=await apiPost('login',{name,password});
+    if(!res.ok) throw new Error(res.error||'Login failed');
+    state.currentUser=res.user;
+    await enterApp();
+  }catch(err){
+    showError('passwordError','ትክክል ያልሆነ የይለፍ ቃል! እባክዎ በድጋሚ ይሞክሩ።');
+    document.getElementById('passwordInput').value='';
+    document.getElementById('passwordInput').focus();
+  }finally{ btn.disabled=false; btn.innerHTML='<i class="fas fa-sign-in-alt me-2"></i> መግቢያ'; }
+}
+async function enterApp(){
+  applyMobileMode();
+  document.getElementById('loginViewSection').style.display='none';
+  document.getElementById('mainAppInterface').style.display='block';
+  document.getElementById('ethiopianClockWidget').classList.add('visible');
+  startClock();
+  const u=state.currentUser;
+  document.getElementById('welcomeUserName').textContent=u.name;
+  document.getElementById('welcomeUserBanner').classList.remove('d-none');
+  document.getElementById('welcomeUserBanner').classList.add('d-flex');
+  document.getElementById('mobileUserName').textContent=u.name;
+  const privileged=isAdminOrManager();
+  document.getElementById('addPlanBtnTop').style.display=privileged?'':'none';
+  const mobAdd=document.getElementById('mobileAddPlanBtn'); if(mobAdd) mobAdd.style.display=privileged?'':'none';
+  if(privileged){ state.filterDept='all'; state.filterInstitution='all'; document.getElementById('institutionFilterWrap').style.display=''; document.getElementById('deptFilterWrap').style.display=''; }
+  else{ state.filterDept=u.department||'all'; state.filterInstitution='all'; document.getElementById('institutionFilterWrap').style.display='none'; document.getElementById('deptFilterWrap').style.display=''; }
+  saveSession(state.currentUser);
+  resetIdleTimer();
+  await loadPlans();
+}
+function handleLogout(){
+  clearSession();
+  if(idleTimer){ clearTimeout(idleTimer); idleTimer=null; }
+  lastActivityTs=0;
+  state.currentUser=null; state.plans=[]; state.currentPeriod='all'; state.filterInstitution='all'; state.filterDept='all'; state.search=''; state.supervisionFiles=[];
+  document.getElementById('mainAppInterface').style.display='none';
+  document.getElementById('loginViewSection').style.display='flex';
+  document.getElementById('ethiopianClockWidget').classList.remove('visible');
+  document.getElementById('loginStepUsername').style.display='block';
+  document.getElementById('loginStepPassword').style.display='none';
+  document.getElementById('usernameInput').value=''; document.getElementById('usernameDisplay').value=''; document.getElementById('passwordInput').value='';
+  document.getElementById('usernameError').style.display='none'; document.getElementById('passwordError').style.display='none';
+  const hint=getLastUserHint();
+  const u=document.getElementById('usernameInput');
+  if(hint && u){ u.placeholder='የቀድሞ ተጠቃሚ: '+hint; }
+  setTimeout(()=>document.getElementById('usernameInput').focus(),150);
+}
+async function loadPlans(){
+  setStatus('loading','ከሲስተም በመጫን ላይ...');
+  try{
+    const data=await apiGet('plan');
+    state.plans=data.plans||[]; state.lastSync=new Date();
+    populateFilters(); renderAll(); setStatus('ok','ሲስተም ተገናኝቷል');
+  }catch(err){ setStatus('error','ስህተት: '+err.message); showToast('ከሲስተም መጫን አልተቻለም፦ '+err.message,'danger'); }
+}
+async function refreshFromServer(){ await loadPlans(); showToast('ከሲስተም ተመሳስሏል!'); }
+function setStatus(type,text){ const el=document.getElementById('statusBadge'); el.className='badge bg-'+(type==='ok'?'success':type==='error'?'danger':'warning text-dark'); el.innerHTML=(type==='loading'?'<span class="spinner-inline"></span>':type==='ok'?'<i class="fas fa-cloud me-1"></i>':'<i class="fas fa-exclamation-triangle me-1"></i>')+escapeHtml(text); }
+function populateFilters(){
+  const instSet=new Set(),deptSet=new Set();
+  state.plans.forEach(p=>{ const inst=String(p.institution||'').trim(); const dept=String(p.department||'').trim(); if(inst) instSet.add(inst); if(dept) deptSet.add(dept); });
+  const instSel=document.getElementById('institutionFilter'); const instList=Array.from(instSet).sort();
+  instSel.innerHTML='<option value="all">ሁሉም</option>'+instList.map(i=>`<option value="${escapeHtml(i)}">${escapeHtml(i)}</option>`).join('');
+  if(state.filterInstitution!=='all'&&instList.includes(state.filterInstitution)) instSel.value=state.filterInstitution;
+  else{ state.filterInstitution='all'; instSel.value='all'; }
+  const deptSel=document.getElementById('deptFilter'); const deptList=Array.from(deptSet).sort();
+  if(!isAdminOrManager()){
+    const ownDept=String(state.currentUser.department||'').trim();
+    deptSel.innerHTML=`<option value="${escapeHtml(ownDept)}">${escapeHtml(ownDept||'—')}</option>`;
+    deptSel.value=ownDept; deptSel.disabled=true; state.filterDept=ownDept;
+  }else{
+    deptSel.innerHTML='<option value="all">ሁሉም</option>'+deptList.map(d=>`<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+    deptSel.disabled=false;
+    if(state.filterDept!=='all'&&deptList.includes(state.filterDept)) deptSel.value=state.filterDept;
+    else{ state.filterDept='all'; deptSel.value='all'; }
+  }
+}
+function getFilteredPlans(){
+  let items=state.plans.slice();
+  if(!isAdminOrManager()){ const ownDept=String(state.currentUser.department||'').trim().toLowerCase(); items=items.filter(p=>String(p.department||'').trim().toLowerCase()===ownDept); }
+  else{
+    if(state.filterInstitution!=='all') items=items.filter(p=>String(p.institution||'').trim()===state.filterInstitution);
+    if(state.filterDept!=='all') items=items.filter(p=>String(p.department||'').trim()===state.filterDept);
+  }
+  if(state.search){ const q=state.search.toLowerCase(); items=items.filter(p=>(p.task||'').toLowerCase().includes(q)||(p.institution||'').toLowerCase().includes(q)||(p.seqNo||'').toLowerCase().includes(q)||(p.goal||'').toLowerCase().includes(q)||(p.department||'').toLowerCase().includes(q)); }
+  return items;
+}
+function getPeriodTarget(item,period){
+  const isPct = isPercentUnit(item.unit);
+  const isIncr = isPct && isCumulativePercentUnit(item.unit);
+  const cap = Number(item.totalTarget)||0;
+  if(period==='all') return cap;
+  if(HALF_KEYS.includes(period)) return Number(item.halfTargets[period])||0;
+  const halves = getHalvesForPeriod(period);
+  if(!halves.length) return 0;
+  const vals = halves.map(h => Number(item.halfTargets[h])||0);
+  if(isPct && !isIncr){
+    return vals.length ? vals.reduce((s,x)=>s+x,0)/vals.length : 0;
+  } else if(isIncr){
+    const sum = vals.reduce((s,x)=>s+x,0);
+    return (cap > 0 && sum > cap) ? cap : sum;
+  } else {
+    return vals.reduce((s,x)=>s+x,0);
+  }
+}
+function getPeriodActual(item,period){
+  const halves = getHalvesForPeriod(period);
+  if(!halves.length) return 0;
+  const isPct = isPercentUnit(item.unit);
+  const isIncr = isPct && isCumulativePercentUnit(item.unit);
+  const vals = halves.map(h => Number(item.halfActuals[h])||0);
+  if(isPct && !isIncr){
+    return vals.length ? vals.reduce((s,x)=>s+x,0)/vals.length : 0;
+  } else {
+    return vals.reduce((s,x)=>s+x,0);
+  }
+}
+function getPeriodPerf(item,period){
+  const halves=getHalvesForPeriod(period);
+  if(!halves.length) return null;
+  const isPct=isPercentUnit(item.unit);
+  const isIncr=isPct && isCumulativePercentUnit(item.unit);
+  let perf=null;
+  if(isIncr){
+    const sumA=halves.reduce((s,h)=>s+(Number(item.halfActuals[h])||0),0);
+    const tgt=getPeriodTarget(item,period);
+    if(tgt>0) perf=(sumA/tgt)*100;
+  } else if(isPct){
+    let perfs=[];
+    halves.forEach(h=>{
+      const t=Number(item.halfTargets[h])||0;
+      const a=Number(item.halfActuals[h])||0;
+      if(t>0) perfs.push((a/t)*100);
+    });
+    if(perfs.length>0){
+      perf=perfs.reduce((s,x)=>s+x,0)/perfs.length;
+    } else {
+      const t=getPeriodTarget(item,period);
+      const a=getPeriodActual(item,period);
+      perf=perfPct(a,t);
+    }
+  } else {
+    const sumA=halves.reduce((s,h)=>s+(Number(item.halfActuals[h])||0),0);
+    const sumT=halves.reduce((s,h)=>s+(Number(item.halfTargets[h])||0),0);
+    if(sumT>0) perf=(sumA/sumT)*100;
+  }
+  if(period!=='all' && perf!==null && perf>100) perf=100;
+  return perf;
+}
+function perfPct(actual,target){ if(!target||target===0) return null; return (actual/target)*100; }
+function getPerfColor(pct){ if(pct===null||pct===undefined) return 'na'; if(pct<50) return 'red'; if(pct<=90) return 'yellow'; return 'green'; }
+
+function renderAll(){
+  applyMobileMode();
+  renderStats(); renderTaskStatusPanel(); renderInstitutionPanel(); renderTable();
+  document.getElementById('tableCountBadge').textContent=getFilteredPlans().length;
+  document.getElementById('printPeriodName').textContent=PERIOD_LABELS[state.currentPeriod]||'';
+  document.getElementById('printDateStamp').textContent=gregDateStr(new Date());
+  if(state.lastSync) document.getElementById('lastSyncBadge').innerHTML='<i class="fas fa-clock me-1"></i> የመጨረሻ ማደስ፦ '+state.lastSync.toLocaleTimeString('en-US');
+}
+function renderStats(){
+  const items=getFilteredPlans(),period=state.currentPeriod;
+  let totalTasks=0,achieved=0,pctSum=0,pctCount=0,unperformed=0;
+  items.forEach(it=>{
+    totalTasks++;
+    const perf=getPeriodPerf(it,period);
+    const act=getPeriodActual(it,period);
+    if(perf!==null){
+      pctSum+=perf; pctCount++;
+      if(perf>=100) achieved++;
+      if(act===0) unperformed++;
+    }
+  });
+  const overall=pctCount>0?pctSum/pctCount:null;
+  document.getElementById('cardTotalTasks').textContent=totalTasks;
+  document.getElementById('cardAchievedTasks').textContent=achieved;
+  document.getElementById('cardUnperformed').textContent=unperformed;
+  const overallEl=document.getElementById('cardOverallPct');
+  if(overall===null){ overallEl.textContent='—'; overallEl.className='fw-bold mb-0 mt-1 text-muted'; }
+  else{ overallEl.textContent=overall.toFixed(1)+'%'; const c=getPerfColor(overall); overallEl.className='fw-bold mb-0 mt-1 '+(c==='red'?'text-danger':c==='yellow'?'text-warning':'text-success'); }
+  document.getElementById('cardPeriodLabel').textContent=PERIOD_LABELS[period]||'-';
+}
+function renderTaskStatusPanel(){
+  const items=getFilteredPlans(),period=state.currentPeriod,label=PERIOD_LABELS[period]||'';
+  document.getElementById('unperfPeriodLabel').textContent=label;
+  document.getElementById('donePeriodLabel').textContent=label;
+  const unperformed=[],done=[];
+  items.forEach(it=>{
+    const perf=getPeriodPerf(it,period),act=getPeriodActual(it,period);
+    const tgt=getPeriodTarget(it,period);
+    if(tgt>0&&act===0) unperformed.push(it);
+    if(perf!==null&&perf>=100) done.push(it);
+  });
+  document.getElementById('unperfCount').textContent=unperformed.length;
+  document.getElementById('doneCount').textContent=done.length;
+  const renderGrid=(grid,list,emptyMsg)=>{
+    grid.innerHTML='';
+    if(!list.length){ grid.innerHTML=`<div class="text-muted small p-2">${emptyMsg}</div>`; return; }
+    list.forEach(it=>{
+      const fileCount=(it.files&&it.files.length)||0;
+      const btn=document.createElement('button'); btn.className='task-btn'; btn.type='button'; btn.onclick=()=>focusTask(it.sheetRow);
+      btn.innerHTML=`<div class="u-id">${escapeHtml(it.seqNo||'-')} • ${escapeHtml(it.department||'')}</div><div class="u-title">${escapeHtml(it.task||'')}</div><div class="u-inst"><i class="fas fa-building me-1"></i>${escapeHtml(it.institution||'')}</div>${fileCount>0?`<span class="u-files"><i class="fas fa-paperclip me-1"></i>${fileCount} ፋይል</span>`:''}`;
+      grid.appendChild(btn);
+    });
+  };
+  renderGrid(document.getElementById('unperfGrid'),unperformed,'<i class="fas fa-check me-1"></i> ምንም ያልተከናወነ ተግባር የለም');
+  renderGrid(document.getElementById('doneGrid'),done,'<i class="fas fa-hourglass-half me-1"></i> እስካሁን የተጠናቀቀ ተግባር የለም');
+}
+function focusTask(sheetRow){
+  const isMobile=document.body.classList.contains('mobile-mode');
+  let el=isMobile?document.getElementById('mrow_'+sheetRow):document.getElementById('row_'+sheetRow);
+  if(!el) el=document.getElementById('mrow_'+sheetRow)||document.getElementById('row_'+sheetRow);
+  if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('task-highlight'); setTimeout(()=>el.classList.remove('task-highlight'),2600); }
+}
+function renderInstitutionPanel(){
+  const items=getFilteredPlans(),period=state.currentPeriod,byInst={};
+  items.forEach(it=>{
+    const inst=String(it.institution||'— ያልተገለጸ —').trim()||'— ያልተገለጸ —';
+    if(!byInst[inst]) byInst[inst]={items:[],pctSum:0,pctCount:0,doneCount:0,unperfCount:0};
+    const perf=getPeriodPerf(it,period),act=getPeriodActual(it,period);
+    byInst[inst].items.push(it);
+    if(perf!==null){ byInst[inst].pctSum+=perf; byInst[inst].pctCount++; if(perf>=100) byInst[inst].doneCount++; if(act===0) byInst[inst].unperfCount++; }
+  });
+  document.getElementById('instPeriodLabel').textContent=PERIOD_LABELS[period]||'';
+  const entries=Object.entries(byInst).sort((a,b)=>{ const pa=a[1].pctCount>0?a[1].pctSum/a[1].pctCount:-1,pb=b[1].pctCount>0?b[1].pctSum/b[1].pctCount:-1; return pb-pa; });
+  const grid=document.getElementById('instGrid');
+  if(!entries.length){ grid.innerHTML='<div class="text-muted small">ምንም ተቋም የለም።</div>'; return; }
+  grid.innerHTML=entries.map(([instName,data])=>{
+    if(data.pctCount===0) return `<div class="inst-badge inst-na"><div class="inst-name"><i class="fas fa-building me-1"></i>${escapeHtml(instName)}</div><div class="inst-pct">—</div><div class="inst-counts"><span class="done-n">✅ ${data.doneCount}</span><span class="unperf-n">⚠ ${data.unperfCount}</span></div></div>`;
+    const pct=data.pctSum/data.pctCount,colorClass='inst-'+getPerfColor(pct);
+    return `<div class="inst-badge ${colorClass}"><div class="inst-name"><i class="fas fa-building me-1"></i>${escapeHtml(instName)}</div><div class="inst-pct">${pct.toFixed(1)}%</div><div class="inst-counts"><span class="done-n">✅ የተከናወኑ: ${data.doneCount}</span><span class="unperf-n">⚠ ያልተከናወኑ: ${data.unperfCount}</span></div></div>`;
+  }).join('');
+}
+function renderTable(){
+  const items=getFilteredPlans(),period=state.currentPeriod,thead=document.getElementById('tableHeaderRow'),tbody=document.getElementById('tableBody');
+  const editable=HALF_KEYS.includes(period),canManage=isAdminOrManager();
+  thead.innerHTML=`<tr><th>#</th><th>ተ.ቁ</th><th>ተቋም</th><th class="text-start">ዝርዝር ተግባር</th><th>መለኪያ</th><th>ኢላማ (${PERIOD_LABELS[period]||''})</th><th>ክንውን</th><th>አፈፃፀም %</th><th>ፋይል</th><th>የስራ ክፍል</th>${canManage?'<th class="no-plan-print-hide">ድርጊት</th>':''}</tr>`;
+  if(!items.length){
+    const addBtn=canManage?`<button class="btn btn-sm btn-success ms-2" onclick="openPlanModal()"><i class="fas fa-plus me-1"></i> አዲስ ዕቅድ ጨምር</button>`:'';
+    tbody.innerHTML=`<tr><td colspan="${canManage?11:10}" class="text-muted py-4">ምንም ዕቅድ የለም። ${addBtn}</td></tr>`;
+    const mobBody=document.getElementById('mobileTaskBody');
+    if(mobBody) mobBody.innerHTML=`<div class="text-muted text-center py-4">ምንም ዕቅድ የለም።${canManage?'<br><button class="btn btn-sm btn-success mt-2" onclick="openPlanModal()"><i class="fas fa-plus me-1"></i> አዲስ ዕቅድ ጨምር</button>':''}</div>`;
+    return;
+  }
+  tbody.innerHTML=items.map((it,idx)=>{
+    const tgt=getPeriodTarget(it,period),act=getPeriodActual(it,period),perf=getPeriodPerf(it,period),fileCount=(it.files&&it.files.length)||0;
+    const perfCell=perf===null?`<span class="perf-badge perf-na">—</span>`:`<span class="perf-badge perf-${getPerfColor(perf)}">${perf.toFixed(1)}%</span>`;
+    let actualCell;
+    if(editable){
+      const field=period+'Actual';
+      const currentVal=(it.halfActuals&&it.halfActuals[period])||0;
+      actualCell=`<input type="number" step="any" class="inline-actual" data-sheet-row="${it.sheetRow}" data-field="${field}" value="${currentVal}" onchange="onActualChange(this)">`;
+    } else {
+      const suffix=isPercentUnit(it.unit)?'%':'';
+      actualCell=`<span class="fw-bold">${formatNum(act)}${suffix}</span>`;
+    }
+    return `<tr id="row_${it.sheetRow}"><td>${idx+1}</td><td class="fw-bold text-primary small">${escapeHtml(it.seqNo||'-')}</td><td class="small">${escapeHtml(it.institution||'-')}</td><td class="text-start"><div class="task-cell" title="${escapeHtml(it.task||'')}">${escapeHtml(it.task||'')}</div></td><td class="small">${escapeHtml(it.unit||'-')}</td><td class="fw-bold text-primary">${formatNum(tgt)}</td><td>${actualCell}</td><td>${perfCell}</td><td><button class="file-btn ${fileCount>0?'has-files':''}" onclick="openTaskFilesModal(${it.sheetRow})" title="ፋይሎች"><i class="fas fa-paperclip"></i> ${fileCount}</button></td><td class="small">${escapeHtml(it.department||'-')}</td>${canManage?`<td class="no-plan-print-hide"><button class="btn btn-sm btn-outline-primary py-0 px-1" onclick="openPlanModal(${it.sheetRow})" title="ማስተካከያ"><i class="fas fa-edit small"></i></button><button class="btn btn-sm btn-outline-danger py-0 px-1" onclick="deletePlan(${it.sheetRow})" title="አጥፋ"><i class="fas fa-trash small"></i></button></td>`:''}</tr>`;
+  }).join('');
+  const mobBody=document.getElementById('mobileTaskBody');
+  if(mobBody){
+    mobBody.innerHTML=items.map((it,idx)=>{
+      const tgt=getPeriodTarget(it,period),act=getPeriodActual(it,period),perf=getPeriodPerf(it,period),fileCount=(it.files&&it.files.length)||0;
+      const perfColor=perf===null?'na':getPerfColor(perf);
+      const perfText=perf===null?'—':perf.toFixed(1)+'%';
+      let actualBlock;
+      if(editable){
+        const field=period+'Actual';
+        const currentVal=(it.halfActuals&&it.halfActuals[period])||0;
+        actualBlock=`<input type="number" step="any" class="inline-actual mobile-actual-input" data-sheet-row="${it.sheetRow}" data-field="${field}" value="${currentVal}" onchange="onActualChange(this)">`;
+      } else {
+        const suffix=isPercentUnit(it.unit)?'%':'';
+        actualBlock=`<strong>${formatNum(act)}${suffix}</strong>`;
+      }
+      return `<div class="mobile-task-card" id="mrow_${it.sheetRow}">
+        <div class="mtc-top"><span class="mtc-seqno">${idx+1}. ${escapeHtml(it.seqNo||'-')}</span><span class="mtc-inst"><i class="fas fa-building me-1"></i>${escapeHtml(it.institution||'-')}</span></div>
+        <div class="mtc-task">${escapeHtml(it.task||'')}</div>
+        <div class="mtc-metrics">
+          <div class="mtc-metric"><small>ኢላማ</small><strong class="text-primary">${formatNum(tgt)}</strong></div>
+          <div class="mtc-metric"><small>ክንውን</small>${actualBlock}</div>
+          <div class="mtc-metric mtc-perf"><small>አፈፃፀም</small><span class="perf-badge perf-${perfColor}">${perfText}</span></div>
+        </div>
+        <div class="mtc-footer">
+          <button class="file-btn ${fileCount>0?'has-files':''}" onclick="openTaskFilesModal(${it.sheetRow})"><i class="fas fa-paperclip"></i> ${fileCount} ፋይል</button>
+          <span class="mtc-dept">${escapeHtml(it.department||'-')}</span>
+          ${canManage?`<div class="mtc-actions"><button class="btn btn-outline-primary" onclick="openPlanModal(${it.sheetRow})"><i class="fas fa-edit"></i></button><button class="btn btn-outline-danger" onclick="deletePlan(${it.sheetRow})"><i class="fas fa-trash"></i></button></div>`:''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+async function onActualChange(input){
+  const sheetRow=Number(input.dataset.sheetRow),field=input.dataset.field,newVal=Number(input.value)||0;
+  input.classList.add('saving');
+  try{
+    await apiPost('updateActual',{sheetRow,field,value:newVal});
+    const plan=state.plans.find(p=>p.sheetRow===sheetRow);
+    if(plan){
+      if(field.endsWith('Actual')){
+        const key=field.replace('Actual','');
+        if(key.length<=3) plan.monthlyActuals[key]=newVal;
+        else plan.halfActuals[key]=newVal;
+      }
+      if(isHalfActualField(field)){
+        const month=monthFromHalfField(field);
+        const monthlyVal=computeMonthlyActualFromHalves(plan,month);
+        plan.monthlyActuals[month]=monthlyVal;
+        await apiPost('updateActual',{sheetRow,field:month+'Actual',value:monthlyVal});
+      }
+    }
+    renderAll(); state.lastSync=new Date(); showToast('ወደ ሲስተም ተቀምጧል!');
+  }catch(err){ showToast('ስህተት፦ '+err.message,'danger'); await loadPlans(); }
+  finally{ input.classList.remove('saving'); }
+}
+
+function openPlanModal(sheetRow) {
+  const modalEl = document.getElementById('planItemModal');
+  const titleEl = document.getElementById('planItemModalTitle');
+  document.getElementById('planSheetRow').value = '';
+  if (sheetRow) {
+    const plan = state.plans.find(p => p.sheetRow === sheetRow);
+    if (plan) {
+      titleEl.innerHTML = '<i class="fas fa-edit me-2"></i> ዕቅድ ማስተካከያ';
+      document.getElementById('planSheetRow').value = plan.sheetRow;
+      document.getElementById('planSeqNo').value = plan.seqNo || '';
+      document.getElementById('planCluster').value = plan.cluster || '';
+      document.getElementById('planInstitution').value = plan.institution || '';
+      document.getElementById('planDept').value = plan.department || '';
+      document.getElementById('planGoal').value = plan.goal || '';
+      document.getElementById('planTask').value = plan.task || '';
+      document.getElementById('planUnit').value = plan.unit || '';
+      document.getElementById('planTotalTarget').value = (plan.totalTarget!=null?plan.totalTarget:'');
+      HALF_KEYS.forEach(k => {
+        const ht = document.getElementById('ht_' + k);
+        if (ht) ht.value = (plan.halfTargets && plan.halfTargets[k]!=null) ? plan.halfTargets[k] : '';
+        const ha = document.getElementById('ha_' + k);
+        if (ha) ha.value = (plan.halfActuals && plan.halfActuals[k]!=null) ? plan.halfActuals[k] : '';
+      });
+      updateModalComputedFields();
+    }
+  } else {
+    titleEl.innerHTML = '<i class="fas fa-clipboard-list me-2"></i> አዲስ ዕቅድ';
+    ['planSeqNo','planCluster','planInstitution','planDept','planGoal','planTask','planUnit','planTotalTarget','planOct','planNov','planDec'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    HALF_KEYS.forEach(k => {
+      const ht = document.getElementById('ht_' + k); if (ht) ht.value = '';
+      const ha = document.getElementById('ha_' + k); if (ha) ha.value = '';
+    });
+    updateModalComputedFields();
+  }
+  bootstrap.Modal.getOrCreateInstance(modalEl).show();
+}
+
+function updateModalComputedFields() {
+  const unitEl = document.getElementById('planUnit');
+  const unitVal = unitEl ? unitEl.value : '';
+  const totalEl = document.getElementById('planTotalTarget');
+  const totalCap = Number(totalEl ? totalEl.value : 0) || 0;
+  const isPct = isPercentUnit(unitVal);
+  const isIncr = isPct && isCumulativePercentUnit(unitVal);
+  ['oct','nov','dec'].forEach(m => {
+    const ha1 = Number((document.getElementById('ha_' + m + '1')||{}).value) || 0;
+    const ha2 = Number((document.getElementById('ha_' + m + '2')||{}).value) || 0;
+    let actVal;
+    if(isPct && !isIncr) actVal = (ha1 + ha2) / 2;
+    else actVal = ha1 + ha2;
+    const paEl = document.getElementById('pa_' + m);
+    if (paEl) paEl.value = actVal;
+    const ht1 = Number((document.getElementById('ht_' + m + '1')||{}).value) || 0;
+    const ht2 = Number((document.getElementById('ht_' + m + '2')||{}).value) || 0;
+    let tgtVal;
+    if(isPct && !isIncr) tgtVal = (ht1 + ht2) / 2;
+    else if(isIncr) { tgtVal = ht1 + ht2; if(totalCap > 0 && tgtVal > totalCap) tgtVal = totalCap; }
+    else tgtVal = ht1 + ht2;
+    const planEl = document.getElementById('plan' + m.charAt(0).toUpperCase() + m.slice(1));
+    if (planEl) planEl.value = tgtVal;
+  });
+}
+
+async function savePlanItem() {
+  const sheetRow = document.getElementById('planSheetRow').value;
+  const institution = document.getElementById('planInstitution').value.trim();
+  const task = document.getElementById('planTask').value.trim();
+  if (!institution) { showToast('ተቋም ያስገቡ!', 'danger'); return; }
+  if (!task) { showToast('ዝርዝር ተግባር ያስገቡ!', 'danger'); return; }
+  const halfTargets = {}, halfActuals = {};
+  HALF_KEYS.forEach(k => {
+    const ht = document.getElementById('ht_' + k);
+    const ha = document.getElementById('ha_' + k);
+    halfTargets[k] = Number(ht ? ht.value : 0) || 0;
+    halfActuals[k] = Number(ha ? ha.value : 0) || 0;
+  });
+  const payload = {
+    sheetRow: sheetRow ? Number(sheetRow) : null,
+    seqNo: document.getElementById('planSeqNo').value.trim(),
+    cluster: document.getElementById('planCluster').value.trim(),
+    institution: institution,
+    department: document.getElementById('planDept').value.trim(),
+    goal: document.getElementById('planGoal').value.trim(),
+    task: task,
+    unit: document.getElementById('planUnit').value.trim(),
+    totalTarget: Number(document.getElementById('planTotalTarget').value) || 0,
+    monthlyTargets: {
+      oct: Number(document.getElementById('planOct').value) || 0,
+      nov: Number(document.getElementById('planNov').value) || 0,
+      dec: Number(document.getElementById('planDec').value) || 0
+    },
+    monthlyActuals: {
+      oct: Number(document.getElementById('pa_oct').value) || 0,
+      nov: Number(document.getElementById('pa_nov').value) || 0,
+      dec: Number(document.getElementById('pa_dec').value) || 0
+    },
+    halfTargets: halfTargets,
+    halfActuals: halfActuals
+  };
+  try {
+    const res = await apiPost('savePlan', payload);
+    if (!res.ok) throw new Error(res.error || 'Save failed');
+    showToast(sheetRow ? 'ተስተካክሏል!' : 'ተጨምሯል!');
+    const modal = bootstrap.Modal.getInstance(document.getElementById('planItemModal'));
+    if (modal) modal.hide();
+    await loadPlans();
+  } catch(err) { showToast('ስህተት፦ ' + err.message, 'danger'); }
+}
+async function deletePlan(sheetRow) {
+  if (!confirm('ይህን ዕቅድ ማጥፋት ይፈልጋሉ?')) return;
+  try {
+    const res = await apiPost('deletePlan', {sheetRow});
+    if (!res.ok) throw new Error(res.error || 'Delete failed');
+    showToast('ተጠፍቷል!');
+    await loadPlans();
+  } catch(err) { showToast('ስህተት፦ ' + err.message, 'danger'); }
+}
+
+// ===== TASK FILES (updated with preview + note edit) =====
+function openTaskFilesModal(sheetRow) {
+  state.currentFilesSheetRow = sheetRow;
+  const plan = state.plans.find(p => p.sheetRow === sheetRow);
+  const nameEl = document.getElementById('filesTaskName');
+  if (nameEl) nameEl.textContent = plan ? ((plan.seqNo||'') + ' - ' + (plan.task||'')) : '';
+  const dtSel = document.getElementById('taskDocType');
+  if (dtSel) dtSel.innerHTML = DOC_TYPES.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  renderTaskFilesList();
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('taskFilesModal')).show();
+}
+function renderTaskFilesList(){
+  const it=state.plans.find(p=>p.sheetRow===state.currentFilesSheetRow);
+  const list=document.getElementById('taskFilesList');
+  const files=(it&&it.files)?it.files:[];
+  document.getElementById('filesCountBadge').textContent=files.length;
+  if(!files.length){ list.innerHTML='<div class="text-muted small text-center py-3"><i class="fas fa-inbox me-1"></i> ምንም የተያያዘ ፋይል የለም።</div>'; return; }
+  list.innerHTML=files.map(f=>{
+    const size=f.sizeBytes?formatBytes(f.sizeBytes):'';
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>{ const s=String(r.result||''); const i=s.indexOf(','); resolve(i>=0?s.slice(i+1):s); };
+    r.onerror=()=>reject(new Error('ፋይሉን ማንበብ አልተቻለም'));
+    r.readAsDataURL(file);
+  });
+}
+function renderDocTypeBadge(t){
+  if(!t) return '';
+  const known=DOC_TYPES.includes(t)||SUPERVISION_CATEGORIES.some(c=>c.key===t);
+  return `<span class="doc-type-badge ${known?'':'other'}">${escapeHtml(t)}</span>`;
+}
+    const url=f.url||'';
+    const dlUrl=f.fileId?'https://drive.google.com/uc?export=download&id='+encodeURIComponent(f.fileId):url;
+    const docTypeBadge=renderDocTypeBadge(f.docType);
+    const note=f.storageNote||'';
+    const noteHtml=note?`<div class="f-meta mt-1" style="background:#fef3c7;padding:3px 8px;border-radius:6px;border-left:3px solid #d97706"><i class="fas fa-box-archive me-1 text-warning"></i><strong>ሀርድ ኮፒ፡</strong> ${escapeHtml(note)}</div>`:`<div class="f-meta mt-1" style="color:#94a3b8;font-style:italic"><i class="fas fa-box-archive me-1"></i>ማስታወሻ አልተጻፈም</div>`;
+    return `<div class="file-card" id="filecard_${escapeHtml(f.id)}"><div class="file-card-header"><div style="flex:1;min-width:200px"><div class="f-name"><i class="fas fa-file-alt text-primary me-1"></i><a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="text-decoration-none fw-bold" title="በአዲስ ታብ ክፈት">${escapeHtml(f.name||'')} <i class="fas fa-external-link-alt small ms-1"></i></a>${docTypeBadge}</div><div class="f-meta">${size?'📦 '+size:''}</div>${noteHtml}</div><div class="file-actions"><button class="btn btn-sm btn-outline-warning py-0 px-2" onclick="editFileNote('${escapeHtml(f.id)}')" title="ማስታወሻ አስተካክል"><i class="fas fa-edit small"></i> ማስታወሻ</button><button class="btn btn-sm btn-outline-primary py-0 px-2" onclick="openFileInNewTab('${escapeHtml(f.id)}')" title="በአዲስ ታብ ክፈት"><i class="fas fa-external-link-alt small"></i></button><button class="btn btn-sm btn-outline-info py-0 px-2" onclick="toggleFilePreview('${escapeHtml(f.id)}')" title="በሲስተሙ ላይ አሳይ"><i class="fas fa-eye small"></i></button><a href="${escapeHtml(dlUrl)}" target="_blank" class="btn btn-sm btn-outline-success py-0 px-2" title="አውርድ"><i class="fas fa-download small"></i></a><button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="removeTaskFile('${escapeHtml(f.id)}')" title="አጥፋ"><i class="fas fa-trash small"></i></button></div></div><div class="file-preview-box" id="preview_${escapeHtml(f.id)}" style="display:none"></div></div>`;
+  }).join('');
+}
+function openFileInNewTab(fileId){
+  const it=state.plans.find(p=>p.sheetRow===state.currentFilesSheetRow);
+  const f=(it.files||[]).find(x=>x.id===fileId); if(!f) return;
+  if(f.url) window.open(f.url,'_blank'); else if(f.fileId) window.open('https://drive.google.com/file/d/'+encodeURIComponent(f.fileId)+'/view','_blank');
+}
+function toggleFilePreview(fileId){
+  const it=state.plans.find(p=>p.sheetRow===state.currentFilesSheetRow);
+  if(!it){ console.warn('❌ Task not found for sheetRow:', state.currentFilesSheetRow); return; }
+  const f=(it.files||[]).find(x=>x.id===fileId);
+  if(!f){ console.warn('❌ File not found for id:', fileId); return; }
+  const box=document.getElementById('preview_'+fileId);
+  if(!box){ console.warn('❌ Preview box not found:', 'preview_'+fileId); return; }
+
+  // Toggle
+  if(box.style.display==='block'){ box.style.display='none'; return; }
+  box.style.display='block';
+  if(box.dataset.loaded==='1') return;
+
+  // 🔍 Debug — F12 Console ውስጥ ይመልከቱ
+  console.log('🔍 Preview Debug:', {
+    name: f.name,
+    fileId: f.fileId,
+    extractedId: getDriveFileId(f.url),
+    mimeType: f.mimeType,
+    url: f.url,
+    hasFileId: !!f.fileId
+  });
+
+  box.innerHTML=buildFilePreview(f);
+  box.dataset.loaded='1';
+}
+function toggleSupFilePreview(idx){
+  const f=state.supervisionFiles[idx];
+  if(!f){ console.warn('❌ Sup file not found:', idx); return; }
+  const box=document.getElementById('supPreview_'+idx);
+  if(!box){ console.warn('❌ Sup preview box not found:', 'supPreview_'+idx); return; }
+
+  if(box.style.display==='block'){ box.style.display='none'; return; }
+  box.style.display='block';
+  if(box.dataset.loaded==='1') return;
+
+  console.log('🔍 Sup Preview Debug:', {
+    name: f.name,
+    fileId: f.fileId,
+    mimeType: f.mimeType,
+    url: f.url
+  });
+
+  box.innerHTML=buildFilePreview(f);
+  box.dataset.loaded='1';
+}
+async function uploadTaskFile(){
+  const input=document.getElementById('taskFileInput');
+  const file=input.files[0];
+  if(!file){ showToast('እባክዎ ፋይል ይምረጡ!','danger'); return; }
+  const docTypeSel=document.getElementById('taskDocType');
+  const docType=docTypeSel?docTypeSel.value:'';
+  if(!docType){ showToast('የሰነድ ባህሪ ይምረጡ!','danger'); return; }
+  const noteInput=document.getElementById('taskStorageNote');
+  const storageNote=noteInput?noteInput.value.trim():'';
+  const it=state.plans.find(p=>p.sheetRow===state.currentFilesSheetRow); if(!it) return;
+  const btn=document.getElementById('uploadFileBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner-inline"></span> በማስቀመጥ ላይ...';
+  try{
+    const base64=await fileToBase64(file);
+    const res=await apiPost('uploadFile',{sheetRow:state.currentFilesSheetRow,taskName:it.task||'',fileName:file.name,mimeType:file.type||'application/octet-stream',base64:base64,docType:docType,storageNote:storageNote});
+    it.files=res.files||[];
+    renderTaskFilesList(); renderTable(); renderTaskStatusPanel();
+    input.value=''; if(noteInput) noteInput.value='';
+    showToast(`ፋይል ተቀምጧል! (${docType})`);
+  }catch(err){ showToast('ስህተት፦ '+err.message,'danger'); }
+  finally{ btn.disabled=false; btn.innerHTML='<i class="fas fa-cloud-upload-alt me-1"></i> አስቀምጥ'; }
+}
+
+async function editFileNote(fileId){
+  let fileObj=null,isSupervision=false;
+  const it=state.plans.find(p=>p.sheetRow===state.currentFilesSheetRow);
+  if(it&&it.files) fileObj=it.files.find(x=>x.id===fileId);
+  if(!fileObj){ fileObj=state.supervisionFiles.find(x=>x.id===fileId); isSupervision=true; }
+  if(!fileObj){ showToast('ፋይል አልተገኘም','danger'); return; }
+  const currentNote=fileObj.storageNote||'';
+  const newNote=prompt('የሀርድ ኮፒ ማስቀመጫ ቦታ ማስታወሻ ያስተካክሉ፦',currentNote);
+  if(newNote===null) return;
+  try{
+    await apiPost('updateFileNote',{id:fileId,storageNote:newNote.trim()});
+    fileObj.storageNote=newNote.trim();
+    if(isSupervision){ renderSupervisionActiveContent(); }
+    else{ renderTaskFilesList(); }
+    showToast('ማስታወሻ ተስተካክሏል!');
+  }catch(err){ showToast('ስህተት፦ '+err.message,'danger'); }
+}
+
+async function removeTaskFile(fileId){
+  if(!confirm('ይህን ፋይል ማጥፋት ይፈልጋሉ?')) return;
+  try{
+    const res=await apiPost('deleteFile',{id:fileId,sheetRow:state.currentFilesSheetRow});
+    const it=state.plans.find(p=>p.sheetRow===state.currentFilesSheetRow); if(it) it.files=res.files||[];
+    renderTaskFilesList(); renderTable(); renderTaskStatusPanel(); showToast('ተጥፏል!','warning');
+  }catch(err){ showToast('ስህተት፦ '+err.message,'danger'); }
+}
+
+/* ===== SUPERVISION PANEL ===== */
+function openSupervisionPanel(){
+  if(!state.currentSupervisionCategory) state.currentSupervisionCategory='ዕቅድ';
+  renderSupervisionCategoryBar();
+  renderSupervisionActiveContent();
+  loadSupervisionFiles();
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('supervisionModal')).show();
+}
+async function loadSupervisionFiles(){
+  try{
+    const data=await apiGet('supervisionFiles');
+    state.supervisionFiles=data.files||[];
+    renderSupervisionCategoryBar();
+    renderSupervisionActiveContent();
+  }catch(err){
+    console.warn('Supervision load failed:',err.message);
+    state.supervisionFiles=[];
+    renderSupervisionCategoryBar();
+    renderSupervisionActiveContent();
+  }
+}
+function selectSupervisionCategory(key){
+  state.currentSupervisionCategory=key;
+  renderSupervisionCategoryBar();
+  renderSupervisionActiveContent();
+}
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>{ const s=String(r.result||''); const i=s.indexOf(','); resolve(i>=0?s.slice(i+1):s); };
+    r.onerror=()=>reject(new Error('ፋይሉን ማንበብ አልተቻለም'));
+    r.readAsDataURL(file);
+  });
+}
+function renderDocTypeBadge(t){
+  if(!t) return '';
+  const known=DOC_TYPES.includes(t)||SUPERVISION_CATEGORIES.some(c=>c.key===t);
+  return `<span class="doc-type-badge ${known?'':'other'}">${escapeHtml(t)}</span>`;
+}
+function supCategoryOf(f){
+  if(f.category) return String(f.category).trim();
+  const tn=String(f.taskname||'');
+  if(tn.indexOf('SUPERVISION::')===0) return tn.substring(13).trim();
+  return String(f.docType||'').trim();
+}
+function renderSupervisionCategoryBar(){
+  const bar=document.getElementById('supCategoryBar'); if(!bar) return;
+  bar.innerHTML=SUPERVISION_CATEGORIES.map((c,i)=>{
+    const active=state.currentSupervisionCategory===c.key;
+    const count=state.supervisionFiles.filter(f=>supCategoryOf(f)===c.key).length;
+    return `<button type="button" class="sup-cat-btn ${active?'active':''}" data-idx="${i}"><span class="cat-icon">${c.icon}</span><span class="cat-label">${escapeHtml(c.label)}</span><span class="cat-count">${count}</span></button>`;
+  }).join('');
+  bar.querySelectorAll('.sup-cat-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>selectSupervisionCategory(SUPERVISION_CATEGORIES[Number(btn.dataset.idx)].key));
+  });
+  updateSupervisionTotalBadge();
+}
+function renderSupervisionActiveContent(){
+  const container=document.getElementById('supActiveContent'); if(!container) return;
+  const key=state.currentSupervisionCategory;
+  const cat=SUPERVISION_CATEGORIES.find(c=>c.key===key)||SUPERVISION_CATEGORIES[0];
+  const files=state.supervisionFiles.filter(f=>supCategoryOf(f)===cat.key);
+  let listHtml='';
+  try{ listHtml=renderSupervisionFilesList(files,cat.key); }
+  catch(err){ console.error('Supervision list error:',err); listHtml='<div class="alert alert-danger small">ዝርዝሩን ማሳየት አልተቻለም፦ '+escapeHtml(err.message)+'</div>'; }
+  container.innerHTML=`<div class="sup-upload-card"><div class="fw-bold small mb-2 text-dark"><i class="fas fa-upload me-1 text-success"></i> ወደ "${escapeHtml(cat.label)}" ምድብ ፋይል አስገባ</div><div class="row g-2 align-items-end"><div class="col-md-5 col-12"><label class="form-label small fw-bold mb-1">ፋይል ምረጥ</label><input type="file" class="form-control form-control-sm" id="supFileInput"></div><div class="col-md-5 col-12"><label class="form-label small fw-bold mb-1">የሀርድ ኮፒ ማስቀመጫ ቦታ</label><input type="text" class="form-control form-control-sm" id="supStorageNote" placeholder="ለምሳሌ: ካቢኔ ቁ. 5፣ ማህደር ቁ. 10"></div><div class="col-md-2 col-12"><button class="btn btn-success btn-sm w-100 fw-bold py-2" id="supUploadBtn"><i class="fas fa-cloud-upload-alt me-1"></i> አስቀምጥ</button></div></div></div><div class="fw-bold small mb-2 text-dark"><i class="fas fa-list me-1"></i> የ"${escapeHtml(cat.label)}" ሰነዶች (<span class="badge bg-primary">${files.length}</span>)</div><div>${listHtml}</div>`;
+  const upBtn=document.getElementById('supUploadBtn');
+  if(upBtn) upBtn.addEventListener('click',()=>uploadSupervisionFile(cat.key));
+}
+function renderSupervisionFilesList(files,categoryKey){
+  if(!files.length) return '<div class="text-muted small text-center py-4"><i class="fas fa-inbox me-1"></i> በዚህ ምድብ ምንም ሰነድ የለም።</div>';
+  return files.map(f=>{
+    const size=f.sizeBytes?formatBytes(f.sizeBytes):'';
+    const dlUrl=f.fileId?'https://drive.google.com/uc?export=download&id='+encodeURIComponent(f.fileId):f.url;
+    const note=f.storageNote||'';
+    const noteHtml=note?`<div class="sup-file-note"><i class="fas fa-box-archive me-1"></i><strong>ሀርድ ኮፒ፡</strong> ${escapeHtml(note)}</div>`:`<div class="small text-muted mt-1" style="font-style:italic"><i class="fas fa-box-archive me-1"></i>ማስታወሻ አልተጻፈም</div>`;
+    return `<div class="sup-file-card" id="supCard_${escapeHtml(f.id)}"><div class="sup-file-header"><div class="sup-file-title"><i class="fas fa-file-alt text-primary"></i><a href="${escapeHtml(f.url||'#')}" target="_blank" rel="noopener">${escapeHtml(f.name||'')} <i class="fas fa-external-link-alt small"></i></a>${renderDocTypeBadge(categoryKey)}</div><div class="sup-file-meta">${size?'📦 '+size:''}</div>${noteHtml}</div><div class="sup-file-actions"><button class="btn btn-sm btn-outline-warning fw-bold" onclick="editFileNote('${escapeHtml(f.id)}')"><i class="fas fa-edit me-1"></i> ማስታወሻ</button><button class="btn btn-sm btn-outline-info fw-bold" onclick="previewSupervisionFile('${escapeHtml(f.id)}')"><i class="fas fa-eye me-1"></i> ተመልከት</button><a href="${escapeHtml(dlUrl)}" target="_blank" class="btn btn-sm btn-outline-success fw-bold"><i class="fas fa-download me-1"></i> አውርድ</a><button class="btn btn-sm btn-outline-danger fw-bold" onclick="removeSupervisionFile('${escapeHtml(f.id)}')"><i class="fas fa-trash me-1"></i> አጥፋ</button></div><div class="sup-preview-box" id="supPreview_${escapeHtml(f.id)}" style="display:none"></div></div>`;
+  }).join('');
+}
+function updateSupervisionTotalBadge(){ const badge=document.getElementById('supTotalBadge'); if(badge) badge.textContent=state.supervisionFiles.length+' ሰነዶች'; }
+async function uploadSupervisionFile(categoryKey){
+  const input=document.getElementById('supFileInput');
+  const file=input&&input.files[0];
+  if(!file){ showToast('እባክዎ ፋይል ይምረጡ!','danger'); return; }
+  const noteInput=document.getElementById('supStorageNote');
+  const storageNote=noteInput?noteInput.value.trim():'';
+  try{
+    const base64=await fileToBase64(file);
+    const res=await apiPost('uploadFile',{sheetRow:-1,taskName:'SUPERVISION::'+categoryKey,fileName:file.name,mimeType:file.type||'application/octet-stream',base64:base64,docType:categoryKey,storageNote:storageNote});
+    if(res.ok===false) throw new Error(res.error||'Upload failed');
+    await loadSupervisionFiles();
+    showToast(`ፋይል ተቀምጧል! (${categoryKey})`);
+  }catch(err){ showToast('ስህተት፦ '+err.message,'danger'); }
+}
+function previewSupervisionFile(fileId){
+  const f=state.supervisionFiles.find(x=>x.id===fileId); if(!f) return;
+  const box=document.getElementById('supPreview_'+fileId); if(!box) return;
+  if(box.style.display==='block'){ box.style.display='none'; return; }
+  box.style.display='block'; if(box.dataset.loaded==='1') return;
+  box.innerHTML = buildFilePreview(f); box.dataset.loaded = '1';
+  if(f.fileId){ if(isImage) inner=`<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.fileId)}&sz=1600" alt="${escapeHtml(f.name)}">`; else inner=`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(f.fileId)}/preview" style="width:100%;height:400px;border:none;border-radius:8px"></iframe>`; }
+  else if(f.url) inner=`<iframe src="${escapeHtml(f.url)}" style="width:100%;height:400px;border:none;border-radius:8px"></iframe>`;
+  else inner='<div class="text-muted small py-4">ቅድመ-ዕይታ አይገኝም</div>';
+  box.innerHTML=inner; box.dataset.loaded='1';
+}
+async function removeSupervisionFile(fileId){
+  if(!confirm('ይህን ሰነድ ከሱፐርቪዥን ማዕከል ማጥፋት ይፈልጋሉ?')) return;
+  try{ await apiPost('deleteFile',{id:fileId,sheetRow:-1}); await loadSupervisionFiles(); showToast('ተጥፏል!','warning'); }
+  catch(err){ showToast('ስህተት፦ '+err.message,'danger'); }
+}
+
+function openPrintModal() { bootstrap.Modal.getOrCreateInstance(document.getElementById('printOrientationModal')).show(); }
+function executePrint(orientation) {
+  const old = document.getElementById('printOrientationStyle');
+  if (old) old.remove();
+  const style = document.createElement('style');
+  style.id = 'printOrientationStyle';
+  style.textContent = `@media print { @page { size: A4 ${orientation}; } }`;
+  document.head.appendChild(style);
+  const modal = bootstrap.Modal.getInstance(document.getElementById('printOrientationModal'));
+  if (modal) modal.hide();
+  setTimeout(() => window.print(), 250);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  setTimeout(() => { const overlay = document.getElementById('systemLoadingOverlay'); if (overlay) overlay.style.display = 'none'; }, 800);
+  try {
+    const theme = localStorage.getItem(THEME_KEY);
+    if (theme) { document.body.setAttribute('data-theme', theme); const sel = document.getElementById('themeSelect'); if (sel) sel.value = theme; }
+  } catch(e) {}
+  applyMobileMode();
+  const user = loadSession();
+  if (user) { state.currentUser = user; await enterApp(); }
+  else {
+    const hint = getLastUserHint();
+    const u = document.getElementById('usernameInput');
+    if (hint && u) u.placeholder = 'የቀድሞ ተጠቃሚ: ' + hint;
+    setTimeout(() => { if (u) u.focus(); }, 200);
+  }
+  ['click','keydown','mousemove','touchstart'].forEach(evt => {
+    document.addEventListener(evt, () => { if (state.currentUser) resetIdleTimer(); }, { passive: true });
+  });
+});
+</script>
+<style>
+.cd-pill{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;width:fit-content;max-width:94%;margin:0 auto 10px;padding:9px 24px;border-radius:40px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#1f2937;font-weight:700;text-align:center}
+.cd-pill b{background:#fef3c7;color:#dc2626;border-radius:20px;padding:3px 14px;font-variant-numeric:tabular-nums}
+#cdLogin{position:absolute;top:14px;left:0;right:0;z-index:3}
+#cdLogin .cd-pill{margin-bottom:0}
+@media(max-width:767px){#loginViewSection{padding-top:110px!important}}
+.ao{display:none!important}
+body.is-admin .ao{display:inline-block!important}
+body:not(.is-admin) [onclick^="removeTaskFile"],body:not(.is-admin) [onclick^="removeSupervisionFile"]{display:none!important}
+#sideExtra{border-top:1px solid #334155;margin-top:8px;padding-top:10px;color:#e2e8f0}
+#sideExtra img{display:block;width:100%;max-width:170px;margin:0 auto 4px;background:#fff;padding:8px;border-radius:10px;cursor:pointer}
+#sideExtra a{color:#7dd3fc;word-break:break-word}
+#qrZoom{position:fixed;inset:0;z-index:100000;background:rgba(2,6,23,.92);display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+#qrZoom img{width:min(85vw,70vh);background:#fff;padding:18px;border-radius:14px;image-rendering:pixelated}
+@media print{#sideExtra,.cd-pill,#qrZoom{display:none!important}}
+#sidebarMenu #ethiopianClockWidget{position:static!important;min-width:0!important;margin:0 0 8px!important;animation:none!important}
+.ec{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:.7rem}
+.ec span{padding:3px 0;border-radius:5px}.ec .h{color:#fbbf24;font-weight:700}
+.ec .today{background:#f59e0b;color:#0f172a;font-weight:800}.ec .due{background:#dc2626;color:#fff;font-weight:800}
+</style>
+<script>
+(function(){
+let cfg={deadlineLabel:'',deadline:'',qr:'',qrDate:'',qrUrl:'',links:[]};
+const $=id=>document.getElementById(id);
+const isAdmin=()=>['admin','አድሚን'].includes(String(state.currentUser&&state.currentUser.role||'').trim().toLowerCase());
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+
+/* የኢትዮጵያ አቆጣጠር */
+const ethOf=x=>gregToEth(new Date(x));
+const ethText=x=>{const e=ethOf(x);return ethDateStr(e.year,e.month,e.day);};
+const isDay=h=>h>=6&&h<18;
+const ethTime=x=>{const d=new Date(x),h=d.getHours();return `${isDay(h)?'ከቀኑ':'ከማታው/ሌሊቱ'} ${(h+6)%12||12}:${String(d.getMinutes()).padStart(2,'0')}`;};
+const monthLen=(y,m)=>m<13?30:ethToJDN(y+1,1,1)-ethToJDN(y,13,1);
+function ethToDate(y,m,d,h,min,day){
+  const g=new Date((ethToJDN(y,m,d)-2440588)*86400000);
+  return new Date(g.getUTCFullYear(),g.getUTCMonth(),g.getUTCDate(),(h%12+(day?6:18))%24,min);
+}
+let view=null, drawn='';
+function renderCal(){
+  const now=ethOf(new Date()), v=view||now, due=cfg.deadline?ethOf(cfg.deadline):null;
+  const key=JSON.stringify([v.year,v.month,now.day,due]); if(key===drawn) return; drawn=key;
+  const same=(e,d)=>e&&e.year===v.year&&e.month===v.month&&e.day===d;
+  let cells=['እ','ሰ','ማ','ረ','ሐ','አ','ቅ'].map(n=>`<span class="h">${n}</span>`).join('');
+  cells+='<span></span>'.repeat((ethToJDN(v.year,v.month,1)+1)%7);
+  for(let d=1;d<=monthLen(v.year,v.month);d++) cells+=`<span data-d="${d}" style="cursor:pointer" class="${same(due,d)?'due':same(now,d)?'today':''}">${d}</span>`;
+  $('ethCal').innerHTML=`<div class="d-flex justify-content-between align-items-center mb-1"><button class="btn btn-sm text-warning" data-s="-1" aria-label="ያለፈው ወር">‹</button><b class="small">${ETH_MONTHS[v.month-1]} ${v.year}</b><button class="btn btn-sm text-warning" data-s="1" aria-label="ቀጣዩ ወር">›</button></div><div class="ec">${cells}</div>`;
+  $('ethCal').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    let m=v.month+Number(b.dataset.s), y=v.year;
+    if(m>13){m=1;y++;} if(m<1){m=13;y--;}
+    view={year:y,month:m}; renderCal();
+  });
+  $('ethCal').querySelectorAll('[data-d]').forEach(c=>c.onclick=()=>setDay(v.year,v.month,Number(c.dataset.d)));
+}
+
+async function setDay(y,m,d){
+  if(!isAdmin()) return;
+  try{
+    const r=await apiPost('getSettings');
+    const base={...cfg,...(r.settings||{})};
+    const date=ethToDate(y,m,d,11,0,true);   // ከቀኑ 11:00
+    if(base.deadline){ const old=new Date(base.deadline); date.setHours(old.getHours(),old.getMinutes()); }
+    if(date<=new Date()) return showToast('ያለፈ ቀን መምረጥ አይቻልም','warning');
+    const title=prompt(`${ethDateStr(y,m,d)} ${ethTime(date)}\nየቆጠራው ርዕስ፦`, base.deadlineLabel||'ሪፖርት ማስገቢያ ቀሪ ጊዜ');
+    if(title===null) return;
+    const next={...base, deadline:date.toISOString(), deadlineLabel:title.trim()};
+    const res=await apiPost('saveSettings',{settings:next});
+    if(!res.ok) throw new Error(res.error||'አልተቀመጠም');
+    cfg=next; renderSide(); tick(); showToast('ካውንትዳውን ተቀምጧል!');
+  }catch(e){ showToast('ስህተት፦ '+e.message,'danger'); }
+}
+/* 1. የአድሚን ማረጋገጫ token ከእያንዳንዱ ጥያቄ ጋር ይላካል */
+const basePost=apiPost;
+apiPost=async function(action,payload={}){
+  const res=await basePost(action,{...payload,token:(state.currentUser&&state.currentUser.token)||''});
+  if(action==='login'&&res.user&&res.token) res.user.token=res.token;
+  return res;
+};
+
+/* 2. ማጥፋት ለአድሚን ብቻ */
+const delTask=removeTaskFile, delSup=removeSupervisionFile;
+const deny=()=>showToast('ሰነድ ማጥፋት የሚችለው አድሚን ብቻ ነው','danger');
+removeTaskFile=id=>isAdmin()?delTask(id):deny();
+removeSupervisionFile=id=>isAdmin()?delSup(id):deny();
+const delPlan=deletePlan;
+deletePlan=row=>isAdmin()?delPlan(row):showToast('ዕቅድ ማጥፋት የሚችለው አድሚን ብቻ ነው','danger');
+document.head.insertAdjacentHTML('beforeend','<style>body:not(.is-admin) [onclick^="deletePlan"]{display:none!important}</style>');
+/* የሱፐርቪዥን ቅድመ-ዕይታ ስህተት ማስተካከያ */
+previewSupervisionFile=function(id){
+  const f=state.supervisionFiles.find(x=>x.id===id), box=$('supPreview_'+id);
+  if(!f||!box) return;
+  const open=box.style.display==='block';
+  box.style.display=open?'none':'block';
+  if(!open&&!box.dataset.loaded){box.innerHTML=buildFilePreview(f);box.dataset.loaded='1';}
+};
+
+/* 3. ገጹ ላይ ቦታዎችን ማዘጋጀት */
+$('loginViewSection').insertAdjacentHTML('afterbegin','<div id="cdLogin"></div>');
+$('welcomeUserBanner').insertAdjacentHTML('beforebegin','<div id="cdApp" class="no-print"></div>');
+document.querySelector('#sidebarMenu .offcanvas-body').insertAdjacentHTML('beforeend','<div id="ethCal" class="text-light mb-2"></div><div id="sideExtra"></div>');
+$('ethCal').before($('ethiopianClockWidget'));
+document.body.insertAdjacentHTML('beforeend',`
+<div id="qrZoom" onclick="this.style.display='none'"><img alt="QR ኮድ"><div class="text-white">በስልክ ካሜራ ስካን ያድርጉ — ለመዝጋት ይንኩ</div></div>
+<div class="modal fade" id="cfgModal" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content">
+<div class="modal-header py-2"><h5 class="modal-title fs-6 fw-bold">ቀን፣ QR እና ሊንክ ማስተዳደሪያ</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body text-dark">
+<label class="form-label fw-bold">የቆጠራው ርዕስ</label><input id="cfgLabel" class="form-control mb-2" placeholder="ታህሳስ 2ኛው 15 ቀናት ሪፖርት ማስገቢያ ቀሪ ጊዜ">
+<label class="form-label fw-bold">የመጨረሻ ቀን (በኢትዮጵያ አቆጣጠር)</label>
+<div class="d-flex gap-1 mb-2"><select id="cfgD" class="form-select" aria-label="ቀን"></select><select id="cfgM" class="form-select" aria-label="ወር"></select><input id="cfgY" type="number" class="form-control" aria-label="ዓመት"></div>
+<div class="d-flex gap-1 mb-1"><select id="cfgP" class="form-select" aria-label="ክፍለ ጊዜ"><option value="1">ቀን</option><option value="0">ማታ/ሌሊት</option></select><select id="cfgH" class="form-select" aria-label="ሰዓት"></select><select id="cfgMin" class="form-select" aria-label="ደቂቃ"></select></div>
+<div class="form-check mb-3"><input id="cfgNoDate" type="checkbox" class="form-check-input"><label class="form-check-label small" for="cfgNoDate">ቆጠራ አታሳይ</label></div>
+<label class="form-label fw-bold">የQR ኮድ ምስል</label><input id="cfgQr" type="file" accept="image/*" class="form-control mb-1">
+<div class="form-check mb-2"><input id="cfgQrDel" type="checkbox" class="form-check-input"><label class="form-check-label small" for="cfgQrDel">ያለውን QR አስወግድ</label></div>
+<input id="cfgQrUrl" class="form-control mb-3" placeholder="QR የሚወስድበት ሊንክ (አማራጭ፣ ለስልክ ተጠቃሚ)">
+<label class="form-label fw-bold">ሊንኮች</label><div id="cfgLinks"></div>
+<button class="btn btn-outline-primary btn-sm" id="cfgAdd">+ ሊንክ ጨምር</button>
+</div>
+<div class="modal-footer py-2"><button class="btn btn-primary fw-bold" id="cfgSave">አስቀምጥ</button></div>
+</div></div></div>`);
+
+function renderSide(){
+  const links=cfg.links.filter(l=>safeUrl(l.url)).map(l=>`<div class="mb-1"><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener"><i class="fas fa-link me-1"></i>${escapeHtml(l.title||l.url)}</a></div>`).join('');
+  $('sideExtra').innerHTML=(cfg.qr?`<img id="sideQr" src="${escapeHtml(cfg.qr)}" alt="QR ኮድ">${cfg.qrDate?`<div class="small text-center">የተያያዘው፦ ${ethText(cfg.qrDate)}</div>`:''}<div class="small text-center mb-2">ለማጉላት ይንኩ${safeUrl(cfg.qrUrl)?` | <a href="${escapeHtml(cfg.qrUrl)}" target="_blank" rel="noopener">ክፈት</a>`:''}</div>`:'')
+    +(links?'<div class="small fw-bold mb-1">ሊንኮች</div><div class="small mb-2">'+links+'</div>':'')
+    +'<button class="btn btn-warning btn-sm w-100 fw-bold ao" id="cfgOpen">ቀን / QR / ሊንክ አስተዳድር</button>';
+  if($('sideQr')) $('sideQr').onclick=()=>{$('qrZoom').querySelector('img').src=cfg.qr;$('qrZoom').style.display='flex';};
+  $('cfgOpen').onclick=openCfg;
+}
+function tick(){
+  document.body.classList.toggle('is-admin',isAdmin());
+  let html='';
+  const end=Date.parse(cfg.deadline);
+  if(end){
+    let s=Math.floor((end-Date.now())/1000), t;
+    if(s<=0) t='ጊዜው አልፏል';
+    else{const p=n=>String(n).padStart(2,'0');t=`${Math.floor(s/86400)}ቀን ${p(Math.floor(s/3600)%24)}:${p(Math.floor(s/60)%60)}:${p(s%60)}`;}
+    html=`<div class="cd-pill"><span>${escapeHtml(cfg.deadlineLabel||'ሪፖርት ማስገቢያ ቀሪ ጊዜ')}</span><b>${t}</b><small>እስከ ${ethText(end)} ${ethTime(end)}</small></div>`;
+  }
+  renderCal();
+  $('cdLogin').innerHTML=$('cdApp').innerHTML=html;
+}
+function linkRow(l={}){
+  $('cfgLinks').insertAdjacentHTML('beforeend','<div class="d-flex gap-1 mb-1 cfg-row"><input class="form-control form-control-sm" placeholder="ስም"><input class="form-control form-control-sm" placeholder="https://..."><button class="btn btn-sm btn-outline-danger" onclick="this.parentNode.remove()">×</button></div>');
+  const i=$('cfgLinks').lastChild.querySelectorAll('input');i[0].value=l.title||'';i[1].value=l.url||'';
+}
+const opts=(from,to,f)=>Array.from({length:to-from+1},(_,i)=>`<option value="${from+i}">${f?f(from+i):from+i}</option>`).join('');
+$('cfgM').innerHTML=opts(1,13,m=>ETH_MONTHS[m-1]);
+$('cfgD').innerHTML=opts(1,30);
+$('cfgH').innerHTML=opts(1,12,h=>h+' ሰዓት');
+$('cfgMin').innerHTML=opts(0,59,n=>String(n).padStart(2,'0')+' ደቂቃ');
+function openCfg(){
+  if(!isAdmin()) return;
+  $('cfgLabel').value=cfg.deadlineLabel;
+  const d=cfg.deadline?new Date(cfg.deadline):new Date(), e=ethOf(d);
+  $('cfgY').value=e.year;$('cfgM').value=e.month;$('cfgD').value=e.day;
+  $('cfgP').value=isDay(d.getHours())?'1':'0';$('cfgH').value=(d.getHours()+6)%12||12;$('cfgMin').value=d.getMinutes();
+  $('cfgNoDate').checked=!cfg.deadline;
+  $('cfgQr').value='';$('cfgQrDel').checked=false;$('cfgQrUrl').value=cfg.qrUrl||'';
+  $('cfgLinks').innerHTML='';cfg.links.forEach(linkRow);
+  bootstrap.Modal.getOrCreateInstance($('cfgModal')).show();
+}
+async function shrink(file){
+  const img=await createImageBitmap(file), k=Math.min(1,500/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  const png=c.toDataURL('image/png');
+  return png.length<120000?png:c.toDataURL('image/jpeg',.9);
+}
+$('cfgAdd').onclick=()=>linkRow();
+$('cfgSave').onclick=async()=>{
+  const btn=$('cfgSave');btn.disabled=true;
+  try{
+    const links=[...document.querySelectorAll('.cfg-row')].map(r=>{const i=r.querySelectorAll('input');return{title:i[0].value.trim(),url:i[1].value.trim()};}).filter(l=>l.url);
+    if(links.some(l=>!safeUrl(l.url))) throw new Error('ሊንኩ በ http:// ወይም https:// መጀመር አለበት');
+    const [y,m,d,h,min]=['cfgY','cfgM','cfgD','cfgH','cfgMin'].map(i=>Number($(i).value));
+    if(!$('cfgNoDate').checked&&(y<2000||y>2100||d>monthLen(y,m))) throw new Error('ቀኑ ወይም ዓመቱ ትክክል አይደለም');
+    const next={deadlineLabel:$('cfgLabel').value.trim(),deadline:$('cfgNoDate').checked?'':ethToDate(y,m,d,h,min,$('cfgP').value==='1').toISOString(),qr:$('cfgQrDel').checked?'':cfg.qr,qrDate:cfg.qrDate,qrUrl:$('cfgQrUrl').value.trim(),links};
+    if($('cfgQr').files[0]) {next.qr=await shrink($('cfgQr').files[0]);next.qrDate=new Date().toISOString();}
+    const res=await apiPost('saveSettings',{settings:next});
+    if(!res.ok) throw new Error(res.error||'አልተቀመጠም');
+    cfg=next;renderSide();tick();
+    bootstrap.Modal.getInstance($('cfgModal')).hide();showToast('ተቀምጧል!');
+  }catch(e){showToast('ስህተት፦ '+e.message,'danger');}
+  finally{btn.disabled=false;}
+};
+async function loadCfg(){
+  try{const r=await apiPost('getSettings');if(r.settings){cfg={...cfg,...r.settings};renderSide();tick();}}
+  catch(e){console.warn('Settings:',e.message);}
+}
+renderSide();setInterval(tick,1000);setInterval(loadCfg,300000);loadCfg();
+})();
+</script>
+<!-- ===== ሞባይል + መልእክት ተጨማሪ ኮድ፦ ከ </body> በፊት ይለጥፉ ===== -->
+<style>
+#fsBtn{display:none}
+body.mobile-mode #fsBtn{display:inline-block}
+@media (max-width:767.98px){
+  html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:1rem!important;line-height:1.55}
+  .container-fluid{padding-left:6px!important;padding-right:6px!important}
+  .small,small,.task-btn,.task-btn .u-title,.task-btn .u-id,.task-btn .u-inst,.task-btn .u-files,.inst-badge .inst-name,.inst-badge .inst-counts,.mtc-inst,.mtc-dept,.mtc-seqno,.mtc-metric small,.file-card .f-meta,.sup-file-meta,.doc-type-badge,.stat-card .small{font-size:.8rem!important}
+  .mtc-task{font-size:1rem!important;-webkit-line-clamp:5}
+  .mtc-metric strong{font-size:1.1rem!important}
+  .stat-card h4{font-size:1.4rem!important}
+  input,select,textarea,.form-control,.form-select{font-size:16px!important}
+  .btn,.file-btn{min-height:42px;font-size:.9rem!important}
+  .mobile-actual-input{width:100%!important;min-height:42px}
+  .task-btn,.inst-badge{min-width:100%!important;max-width:none!important}
+  .mobile-nav-bar{position:sticky;top:0;z-index:1030;padding-top:calc(8px + env(safe-area-inset-top))!important}
+  .mobile-bottom-bar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .mobile-bottom-bar-btn{flex:1;min-height:52px;font-size:.78rem}
+  .mobile-bottom-bar-btn i{font-size:1.3rem}
+  #mainAppInterface{padding-bottom:90px!important}
+}
+/* ሰዓት፦ በሞባይል ከላይ፣ ሙሉ ስፋት */
+#mClock #ethiopianClockWidget.visible{display:block;position:static!important;width:100%;min-width:0!important;margin:0 0 10px!important;padding:12px!important;animation:none!important}
+#mClock .clock-day-name{font-size:1.2rem!important}
+#mClock .clock-date{font-size:.95rem!important}
+#mClock .clock-time-segment{font-size:1.7rem!important;min-width:54px}
+#mClock .clock-period-badge{font-size:.9rem!important}
+.msg-item{border-left:4px solid #d97706;background:#fef3c7;color:#422006;border-radius:8px;padding:10px 12px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* ሰዓትና ቆጠራ ከማርጅን እንዳይወጡ */
+#ethiopianClockWidget{box-sizing:border-box;container-type:inline-size;overflow:hidden}
+#ethiopianClockWidget.visible{width:100%;max-width:340px;min-width:0!important;margin-left:auto!important;margin-right:auto!important}
+#mClock #ethiopianClockWidget.visible{max-width:100%;margin:0 auto 10px!important}
+#sidebarMenu #ethiopianClockWidget.visible{padding:8px 4px!important}
+#ethiopianClockWidget .clock-time-row{flex-wrap:wrap;gap:2px}
+#ethiopianClockWidget .clock-time-segment{min-width:0!important;padding:2px 3cqw;font-size:clamp(.75rem,9cqw,1.7rem)!important}
+#ethiopianClockWidget .clock-period-badge{font-size:clamp(.65rem,6cqw,.9rem)!important}
+.cd-pill{box-sizing:border-box;max-width:calc(100% - 16px)!important;margin-left:auto!important;margin-right:auto!important;overflow-wrap:anywhere}
+/* አዲስ ዕቅድ ለአድሚን ብቻ */
+body:not(.is-admin) #addPlanBtnTop,body:not(.is-admin) #mobileAddPlanBtn,body:not(.is-admin) [onclick="openPlanModal()"]{display:none!important}
+[onclick="openPrintModal()"]{display:none!important}
+.bell{position:relative}.bell b{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:10px;font-size:.7rem;padding:0 6px}.bell b:empty{display:none}
+.msg-t{display:inline-block;background:#7c2d12;color:#fff;border-radius:12px;padding:1px 10px;font-weight:700;font-variant-numeric:tabular-nums}
+.bell.has{overflow:visible}
+.bell.has::after{content:'👆';position:absolute;top:100%;left:50%;font-size:1.6rem;line-height:1;pointer-events:none;z-index:1050;animation:tapBell .8s ease-in-out infinite}
+@keyframes tapBell{0%,100%{transform:translate(-50%,10px)}50%{transform:translate(-50%,-4px)}}
+@media (prefers-reduced-motion:reduce){.bell.has::after{animation:none;transform:translateX(-50%)}}
+</style>
+<script>
+(function(){
+const $=id=>document.getElementById(id), norm=s=>String(s||'').trim().toLowerCase();
+const isAdmin=()=>['admin','አድሚን'].includes(norm(state.currentUser&&state.currentUser.role));
+const modal=id=>bootstrap.Modal.getOrCreateInstance($(id));
+
+/* --- ሙሉ ስክሪን --- */
+const root=document.documentElement;
+const goFull=()=>{ if(window.innerWidth<=991&&!document.fullscreenElement&&root.requestFullscreen) root.requestFullscreen({navigationUI:'hide'}).catch(()=>{}); };
+document.addEventListener('click',goFull,{once:true});
+['continueBtn','loginBtn'].forEach(id=>$(id).addEventListener('click',goFull));
+const vp=document.querySelector('meta[name=viewport]');
+vp.content='width=device-width, initial-scale=1, viewport-fit=cover';
+['mobile-web-app-capable','apple-mobile-web-app-capable'].forEach(n=>document.head.insertAdjacentHTML('beforeend',`<meta name="${n}" content="yes">`));
+document.querySelector('.mobile-nav-bar > div:last-child').insertAdjacentHTML('afterbegin','<button id="fsBtn" class="btn btn-outline-warning btn-sm" aria-label="ሙሉ ስክሪን"><i class="fas fa-expand"></i></button>');
+$('fsBtn').onclick=e=>{e.stopPropagation(); if(document.fullscreenElement) document.exitFullscreen(); else if(root.requestFullscreen) goFull(); else alert('በiPhone፦ Share ▸ Add to Home Screen ብለው ከዚያ ይክፈቱ።');};
+
+/* --- ሰዓቱን በሞባይል ወደ ላይ ማምጣት --- */
+$('standardReportSection').insertAdjacentHTML('beforebegin','<div id="mClock" class="no-print"></div>');
+const mq=window.matchMedia('(max-width:767.98px)');
+const place=()=>{const c=$('ethiopianClockWidget'); if(mq.matches) $('mClock').appendChild(c); else if($('ethCal')) $('ethCal').before(c);};
+mq.addEventListener('change',place); place();
+
+/* --- ዕቅድ መጨመር ለአድሚን ብቻ --- */
+const prevOpen=openPlanModal;
+openPlanModal=row=>(row||isAdmin())?prevOpen(row):showToast('ዕቅድ መጨመር የሚችለው አድሚን ብቻ ነው','danger');
+const prevPost=apiPost;
+apiPost=async function(action,payload={}){
+  if(action==='savePlan'&&!payload.sheetRow&&!isAdmin()) throw new Error('ዕቅድ መጨመር የሚችለው አድሚን ብቻ ነው');
+  const res=await prevPost(action,payload);
+  if(action==='login'&&res.user) res.user.msgToken=res.msgToken||'';
+  return res;
+};
+const call=(a,p={})=>apiPost(a,{...p,msgToken:(state.currentUser&&state.currentUser.msgToken)||''});
+
+/* --- መልእክትና ማሳወቂያ --- */
+if($('msgPop')){alert('አሮጌው ተጨማሪ ኮድ አልጠፋም። ከ v4 በፊት ያለውን አሮጌ ኮድ ያጥፉ።');return;}
+document.body.insertAdjacentHTML('beforeend',`
+<div class="modal fade" id="msgPop" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+<div class="modal-header py-2"><h5 class="modal-title fw-bold">📢 አዲስ መልእክት</h5></div><div class="modal-body" id="msgPopBody"></div>
+<div class="modal-footer"><button class="btn btn-primary w-100 fw-bold" id="msgOk">አንብቤዋለሁ</button></div></div></div></div>
+<div class="modal fade" id="noteModal" tabindex="-1"><div class="modal-dialog modal-fullscreen-md-down modal-dialog-scrollable"><div class="modal-content">
+<div class="modal-header py-2"><h5 class="modal-title fw-bold">🔔 ማሳወቂያዎች</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body text-dark">
+<div id="msgForm" class="ao w-100 mb-3" style="width:100%">
+<select id="msgInst" class="form-select mb-2" aria-label="ተቋም"></select><select id="msgDept" class="form-select mb-2" aria-label="የስራ ክፍል"></select>
+<textarea id="msgText" class="form-control mb-2" rows="3" maxlength="600" placeholder="መልእክት"></textarea>
+<label class="form-label fw-bold" for="msgHours">ታይመር</label><select id="msgHours" class="form-select mb-2"><option value="1">1 ሰዓት</option><option value="6">6 ሰዓት</option><option value="24" selected>1 ቀን</option><option value="72">3 ቀን</option><option value="168">7 ቀን</option><option value="360">15 ቀን</option></select>
+<button class="btn btn-success w-100 fw-bold" id="msgSend">መልእክት ላክ</button></div>
+<div id="msgList"></div></div></div></div></div>`);
+const bell=cls=>`<button type="button" class="btn btn-warning btn-sm bell ${cls}" aria-label="ማሳወቂያዎች">🔔<b></b></button>`;
+document.querySelector('.mobile-nav-bar > div:last-child').insertAdjacentHTML('afterbegin',bell(''));
+$('addPlanBtnTop').insertAdjacentHTML('beforebegin',bell('d-none d-md-inline-block'));
+$('standardReportSection').insertAdjacentHTML('afterbegin','<div id="msgDash" class="no-print"></div>');
+
+let msgs=[], reads=new Set(), popped=new Set(), pending=[], busy=false, loaded=false, sig='';
+const forMe=m=>{
+  if(isAdmin()) return true;
+  const u=state.currentUser, d=norm(u.department);
+  if(m.dept&&norm(m.dept)!==d) return false;
+  return !m.inst||norm(u.institution)===norm(m.inst)||state.plans.some(p=>norm(p.department)===d&&norm(p.institution)===norm(m.inst));
+};
+const left=m=>{
+  let t=Math.floor((m.expires-Date.now())/1000); if(t<=0) return 'ጊዜው አልፏል';
+  const p=n=>String(n).padStart(2,'0');
+  return `${Math.floor(t/86400)}ቀን ${p(Math.floor(t/3600)%24)}:${p(Math.floor(t/60)%60)}:${p(t%60)}`;
+};
+const card=(m,extra='')=>`<div class="msg-item">${escapeHtml(m.text)}<div class="small mt-1">⏱ <span class="msg-t" data-e="${m.expires}">${left(m)}</span></div>${extra}</div>`;
+function draw(){
+  if(!state.currentUser) return;
+  const mine=msgs.filter(forMe), live=mine.filter(m=>m.expires>Date.now());
+  const unread=isAdmin()?0:live.filter(m=>!reads.has(m.id)).length;
+  document.querySelectorAll('.bell').forEach(b=>{b.querySelector('b').textContent=unread||''; b.classList.toggle('has',unread>0);});
+  if(!loaded){$('msgList').textContent='በመጫን ላይ...';return;}
+  const now=JSON.stringify([msgs,[...reads],live.length,isAdmin()]); if(now===sig) return; sig=now;
+  $('msgDash').innerHTML=live.map(m=>card(m)).join('');
+  $('msgList').innerHTML=mine.map(m=>card(m,isAdmin()?`<div class="small my-1">ለ፦ ${escapeHtml(m.inst||'ሁሉም ተቋም')} / ${escapeHtml(m.dept||'ሁሉም ክፍል')}</div><button class="btn btn-sm btn-outline-primary" data-r="${escapeHtml(m.id)}">ያነበበ / ያላነበበ</button> <button class="btn btn-sm btn-outline-danger" data-x="${escapeHtml(m.id)}">አጥፋ</button><select class="form-select mt-2" data-t="${escapeHtml(m.id)}" aria-label="ታይመር ቀይር"><option value="">⏱ ታይመር ቀይር (ከአሁን ጀምሮ)</option><option value="1">1 ሰዓት</option><option value="6">6 ሰዓት</option><option value="24">1 ቀን</option><option value="72">3 ቀን</option><option value="168">7 ቀን</option><option value="360">15 ቀን</option><option value="0">አሁን አቁም</option></select><div class="small mt-2" id="r_${escapeHtml(m.id)}"></div>`:`<div class="small">${reads.has(m.id)?'✅ ተነቧል':'🆕 አልተነበበም'}</div>`)).join('')||'<div class="text-muted">መልእክት የለም።</div>';
+}
+async function sync(){
+  if(!state.currentUser||busy) return; busy=true;
+  try{
+    const r=await call('msgList');
+    if(!Array.isArray(r.messages)) throw new Error('ሰርቨሩ ገና አልተዘጋጀም');
+    msgs=r.messages; reads=new Set(r.readIds); loaded=true; draw();
+    pending=isAdmin()?[]:msgs.filter(m=>forMe(m)&&m.expires>Date.now()&&!reads.has(m.id)&&!popped.has(m.id));
+    if(pending.length){
+      pending.forEach(m=>popped.add(m.id));
+      $('msgPopBody').innerHTML=pending.map(m=>card(m)).join(''); modal('msgPop').show();
+    }
+  }catch(e){sig=''; $('msgList').textContent='መልእክት ማምጣት አልተቻለም፦ '+e.message;}
+  finally{busy=false;}
+}
+$('msgOk').onclick=async()=>{
+  modal('msgPop').hide();
+  try{ for(const m of pending){await call('msgRead',{id:m.id}); reads.add(m.id);} draw(); }
+  catch(e){showToast('ማንበብዎ አልተመዘገበም፦ '+e.message,'danger');}
+};
+document.querySelectorAll('.bell').forEach(b=>b.onclick=()=>{
+  const fill=(id,key,all)=>$(id).innerHTML=`<option value="">${all}</option>`+[...new Set(state.plans.map(p=>String(p[key]||'').trim()).filter(Boolean))].sort().map(v=>`<option>${escapeHtml(v)}</option>`).join('');
+  fill('msgInst','institution','ሁሉም ተቋም'); fill('msgDept','department','ሁሉም የስራ ክፍል');
+  draw(); modal('noteModal').show(); sync();
+});
+$('msgList').onclick=async e=>{
+  const {r,x}=e.target.dataset;
+  try{
+    if(x&&confirm('መልእክቱ ይጥፋ?')){await call('msgDelete',{id:x}); await sync();}
+    if(r){
+      const d=await call('msgReads',{id:r});
+      const n=l=>l.map(escapeHtml).join('፣ ')||'—';
+      $('r_'+r).innerHTML=`<div>✅ <b>ያነበቡ (${d.read.length})፦</b> ${n(d.read)}</div><div>⏳ <b>ያላነበቡ (${d.unread.length})፦</b> ${n(d.unread)}</div>`;
+    }
+  }catch(err){showToast('ስህተት፦ '+err.message,'danger');}
+};
+$('msgList').onchange=async e=>{
+  const id=e.target.dataset.t, v=e.target.value; if(!id||v==='') return;
+  try{ await call('msgTimer',{id,hours:Number(v)}); showToast('ታይመሩ ተቀይሯል'); await sync(); }
+  catch(err){showToast('ስህተት፦ '+err.message,'danger');}
+  finally{e.target.value='';}
+};
+$('msgSend').onclick=async()=>{
+  const text=$('msgText').value.trim(); if(!text) return showToast('መልእክቱን ይጻፉ','warning');
+  $('msgSend').disabled=true;
+  try{
+    await call('msgSend',{text,inst:$('msgInst').value,dept:$('msgDept').value,hours:Number($('msgHours').value)});
+    $('msgText').value=''; showToast('መልእክቱ ተልኳል'); await sync();
+  }catch(e){showToast('ስህተት፦ '+e.message,'danger');}
+  finally{$('msgSend').disabled=false;}
+};
+setInterval(()=>document.querySelectorAll('.msg-t').forEach(el=>el.textContent=left({expires:+el.dataset.e})),1000);
+setInterval(()=>{if(!document.hidden) sync();},30000);
+const prevEnter=enterApp;
+enterApp=async function(){ msgs=[]; reads=new Set(); popped=new Set(); loaded=false; sig=''; await prevEnter(); place(); await sync(); };
+})();
+</script>
+<!-- ===== የይለፍ ቃል ተጨማሪ ኮድ ===== -->
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const isAdmin=()=>['admin','አድሚን'].includes(String(state.currentUser&&state.currentUser.role||'').trim().toLowerCase());
+document.body.insertAdjacentHTML('beforeend',`
+<div class="modal fade" id="pwModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+<div class="modal-header py-2"><h5 class="modal-title fw-bold">🔑 የይለፍ ቃል</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="ዝጋ"></button></div>
+<div class="modal-body text-dark">
+<div class="form-check mb-2" id="pwAdminWrap"><input type="checkbox" class="form-check-input" id="pwReset"><label class="form-check-label fw-bold" for="pwReset">የሌላ ተጠቃሚ ዳግም አስጀምር</label></div>
+<label class="form-label fw-bold" for="pwName">የተጠቃሚ ስም</label><input id="pwName" class="form-control mb-2" list="pwUsers" autocapitalize="off" autocomplete="username"><datalist id="pwUsers"></datalist>
+<div id="pwOldWrap"><label class="form-label fw-bold" for="pwOld">የአሁኑ የይለፍ ቃል</label><input id="pwOld" type="password" class="form-control mb-2" autocomplete="current-password"></div>
+<label class="form-label fw-bold" for="pwNew">አዲስ የይለፍ ቃል</label><input id="pwNew" type="password" class="form-control mb-2" autocomplete="new-password">
+<label class="form-label fw-bold" for="pwNew2">አዲሱን ይድገሙ</label><input id="pwNew2" type="password" class="form-control mb-2" autocomplete="new-password">
+<div class="small text-muted mb-2">የይለፍ ቃል ከረሱ አድሚኑን ያነጋግሩ።</div>
+<div id="pwError" class="text-danger fw-bold mb-2" role="alert"></div>
+<button class="btn btn-primary w-100 fw-bold" id="pwSave">አስቀምጥ</button>
+</div></div></div></div>`);
+
+function mode(){
+  const reset=$('pwReset').checked;
+  $('pwOldWrap').style.display=reset?'none':'';
+  $('pwName').readOnly=!!state.currentUser&&!reset;
+  $('pwName').value=reset?'':(state.currentUser?state.currentUser.name:$('usernameInput').value.trim());
+}
+async function open(){
+  ['pwOld','pwNew','pwNew2'].forEach(id=>$(id).value=''); $('pwError').textContent='';
+  $('pwReset').checked=false; $('pwAdminWrap').style.display=isAdmin()?'':'none'; mode();
+  bootstrap.Modal.getOrCreateInstance($('pwModal')).show();
+  if(isAdmin()){
+    try{$('pwUsers').innerHTML=(await apiGet('users')).users.map(u=>`<option value="${escapeHtml(u.name)}"></option>`).join('');}
+    catch(e){console.warn(e.message);}
+  }
+}
+$('pwReset').onchange=mode;
+$('pwSave').onclick=async()=>{
+  const reset=$('pwReset').checked, name=$('pwName').value.trim(), newPassword=$('pwNew').value.trim();
+  const fail=t=>$('pwError').textContent=t;
+  fail('');
+  if(!name||(!reset&&!$('pwOld').value)) return fail('ሁሉንም ክፍት ቦታ ይሙሉ');
+  if(newPassword.length<6) return fail('አዲሱ የይለፍ ቃል ቢያንስ 6 ፊደል ይሁን');
+  if(newPassword!==$('pwNew2').value.trim()) return fail('ሁለቱ አዲስ የይለፍ ቃሎች አይመሳሰሉም');
+  $('pwSave').disabled=true;
+  try{
+    const res=await apiPost(reset?'pwReset':'pwChange',{name,oldPassword:$('pwOld').value.trim(),newPassword});
+    if(!res.ok) throw new Error(res.error||'አልተቀየረም');
+    bootstrap.Modal.getInstance($('pwModal')).hide(); showToast('የይለፍ ቃሉ ተቀይሯል');
+  }catch(e){fail(e.message);}
+  finally{$('pwSave').disabled=false;}
+};
+const add=(el,where,cls,text)=>{el.insertAdjacentHTML(where,`<button type="button" class="${cls} pw-open">🔑 ${text}</button>`);};
+add(document.querySelector('.login-card'),'beforeend','btn btn-link text-warning w-100 mt-2','የይለፍ ቃል ቀይር');
+add($('themeSelect').closest('ul'),'afterbegin','btn btn-outline-primary btn-sm w-100 mb-3','የይለፍ ቃል ቀይር / ዳግም አስጀምር');
+document.querySelectorAll('.pw-open').forEach(b=>b.onclick=open);
+})();
+</script>
+</body>
+</html>
